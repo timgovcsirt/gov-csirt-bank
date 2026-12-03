@@ -31,7 +31,7 @@ body.auth-page {
   display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 3rem;
 }
 .brand-logo-icon {
-  width: 44px; height: 44px; background: var(--brand); border-radius: var(--r-md);
+  width: 52px; height: 52px; background: transparent; border-radius: 0;
   display: flex; align-items: center; justify-content: center;
 }
 .brand-logo-icon svg { width: 24px; height: 24px; color: #fff; }

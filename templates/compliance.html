@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Kepatuhan - Gov-CSIRT Bank</title>
-    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("vb-theme") || "light");</script>
     <style>
@@ -32,6 +31,7 @@
         .cert-badge.fail { background: var(--red-bg); color: var(--red-text); }
         @media (max-width: 600px) { .cert-grid { grid-template-columns: 1fr; } }
     </style>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}">
 </head>
 <body>
     <div class="legal-page">

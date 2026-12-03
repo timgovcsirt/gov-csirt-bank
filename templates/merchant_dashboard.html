@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <title>Dashboard Merchant - Gov-CSIRT Bank</title>
-    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
-    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon-16.svg') }}" sizes="16x16">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='merchant.css') }}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("vb-theme") || "light");</script>
     <script src="{{ url_for('static', filename='vuln-disclaimer.js') }}" defer></script>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}">
 </head>
 <body class="merchant-dashboard-page">
     <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
@@ -22,9 +22,7 @@
 
     <aside class="sidebar" id="merchantSidebar" role="navigation" aria-label="Navigasi merchant">
         <div class="sidebar-logo">
-            <div class="sidebar-logo-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg>
-            </div>
+            <div class="sidebar-logo-icon"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="Gov-CSIRT Bank" style="width:100%;height:100%;object-fit:contain;padding:3px;"></div>
             <span class="sidebar-logo-text">Gov-CSIRT Bank Merchant</span>
         </div>
         <nav class="sidebar-nav">
