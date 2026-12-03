@@ -275,7 +275,7 @@ Nilai: **≥85 A**, **70–84 B**, **55–69 C**, **<55 perlu pendampingan**.
 
 ```bash
 docker compose down
-rm -f static/uploads/*
+rm -f static/uploads/[0-9]*_* 2>/dev/null || true
 docker compose up -d
 ```
 
