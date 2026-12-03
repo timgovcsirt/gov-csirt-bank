@@ -5,6 +5,10 @@ dilakukan, apa yang terlihat, dan mengapa itu terjadi.
 
 > **Hanya untuk lab terisolasi.** Jangan pakai password atau data pribadi asli.
 
+**Modul:** RBAC · IDOR/BOLA · Rate Limiting · File Upload
+
+**Lingkungan:** VulnBank (Flask + PostgreSQL) · Desember 2026
+
 ---
 
 ## Sebelum mulai
