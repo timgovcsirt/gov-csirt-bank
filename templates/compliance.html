@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Compliance - VulnBank</title>
+    <title>Kepatuhan - VulnBank</title>
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,47 +36,47 @@
 <body>
     <div class="legal-page">
         <div class="legal-nav">
-            <a href="{{ url_for('index') }}" class="back-link">&larr; Back to home</a>
-            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+            <a href="{{ url_for('index') }}" class="back-link">&larr; Kembali ke beranda</a>
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Aktifkan mode gelap">
                 <span class="toggle-icon toggle-icon-sun">☀️</span>
                 <span class="toggle-slider"></span>
                 <span class="toggle-icon toggle-icon-moon">🌙</span>
             </button>
         </div>
-        <h1>Compliance</h1>
-        <p class="subtitle">VulnBank is proudly compliant with absolutely nothing.</p>
+        <h1>Kepatuhan</h1>
+        <p class="subtitle">VulnBank dengan bangga tidak patuh pada apa pun.</p>
 
-        <h2>Our Certifications</h2>
-        <p>We have undergone rigorous internal audits (we Googled "is my app secure" and clicked "I'm Feeling Lucky") and are pleased to report the following compliance status:</p>
+        <h2>Sertifikasi Kami</h2>
+        <p>Kami telah menjalani audit internal yang ketat (kami mencari "apakah aplikasi saya aman" di Google lalu menekan "I'm Feeling Lucky") dan dengan senang hati melaporkan status kepatuhan berikut:</p>
 
         <div class="cert-grid">
             <div class="cert-card">
-                <div class="cert-badge fail">Non-Compliant</div>
+                <div class="cert-badge fail">Tidak Patuh</div>
                 <h3>OWASP Top 10</h3>
-                <p>We don't just fail the OWASP Top 10. We implement all 10 as features. SQL injection, XSS, SSRF, IDOR, broken authentication, security misconfiguration... we have the full collection.</p>
+                <p>Kami tidak sekadar gagal di OWASP Top 10. Kami mengimplementasikan kesepuluhnya sebagai fitur. SQL injection, XSS, SSRF, IDOR, broken authentication, security misconfiguration... koleksinya lengkap.</p>
             </div>
             <div class="cert-card">
-                <div class="cert-badge fail">Non-Compliant</div>
+                <div class="cert-badge fail">Tidak Patuh</div>
                 <h3>PCI DSS</h3>
-                <p>Payment Card Industry standards require encrypted storage of sensitive data. We store passwords in plaintext and serve JWT tokens from localStorage. PCI DSS auditors are welcome to cry.</p>
+                <p>Standar Payment Card Industry mewajibkan penyimpanan data sensitif dalam bentuk terenkripsi. Kami menyimpan password dalam plaintext dan menyajikan token JWT dari localStorage. Auditor PCI DSS dipersilakan menangis.</p>
             </div>
             <div class="cert-card">
-                <div class="cert-badge fail">Non-Compliant</div>
+                <div class="cert-badge fail">Tidak Patuh</div>
                 <h3>GDPR</h3>
-                <p>The right to be forgotten is technically achievable through our admin panel's unsecured delete endpoint. Anyone can forget you. Whether you wanted them to is another matter.</p>
+                <p>Hak untuk dilupakan secara teknis bisa diwujudkan lewat endpoint delete di admin panel kami yang tanpa pengamanan. Siapa pun bisa melupakan Anda. Apakah Anda memang menginginkannya, itu urusan lain.</p>
             </div>
             <div class="cert-card">
-                <div class="cert-badge fail">Non-Compliant</div>
+                <div class="cert-badge fail">Tidak Patuh</div>
                 <h3>SOC 2 Type II</h3>
-                <p>Our access controls consist of a JWT that never expires, an admin panel hidden behind a guessable URL, and a profile picture upload that doubles as a server-side request forgery tool.</p>
+                <p>Kontrol akses kami terdiri dari JWT yang tidak pernah kedaluwarsa, admin panel yang disembunyikan di URL yang mudah ditebak, dan upload foto profil yang sekaligus berfungsi sebagai alat server-side request forgery.</p>
             </div>
         </div>
 
-        <h2>Vulnerability Disclosure</h2>
-        <p>We operate a full-disclosure policy in the most literal sense: every vulnerability is fully disclosed in the source code via helpful HTML comments like <code>&lt;!-- Vulnerability: No CSRF protection --&gt;</code>. We believe in making penetration testers' lives easier.</p>
+        <h2>Pengungkapan Kerentanan</h2>
+        <p>Kami menerapkan kebijakan full-disclosure dalam arti paling harfiah: setiap kerentanan diungkapkan sepenuhnya di source code lewat komentar HTML yang membantu seperti <code>&lt;!-- Vulnerability: No CSRF protection --&gt;</code>. Kami percaya pada prinsip memudahkan hidup para penetration tester.</p>
 
-        <h2>Incident Response</h2>
-        <p>In the event of a security breach, our incident response plan is to remind everyone that the application is called "Vulnerable Bank" and that this was the plan all along. Mean time to acknowledgment: immediate. Mean time to remediation: never.</p>
+        <h2>Respons Insiden</h2>
+        <p>Jika terjadi security breach, rencana respons insiden kami adalah mengingatkan semua orang bahwa aplikasi ini bernama "Vulnerable Bank" dan memang begitulah rencananya sejak awal. Mean time to acknowledgment: seketika. Mean time to remediation: tidak pernah.</p>
     </div>
     <script>
         function toggleTheme() {

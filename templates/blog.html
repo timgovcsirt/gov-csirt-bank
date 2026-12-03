@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <title>Blog - VulnBank</title>
@@ -77,94 +77,94 @@
 <body>
     <div class="blog-page">
         <div class="legal-nav">
-            <a href="{{ url_for('index') }}" class="back-link">&larr; Back to home</a>
-            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+            <a href="{{ url_for('index') }}" class="back-link">&larr; Kembali ke beranda</a>
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Ubah mode gelap">
                 <span class="toggle-icon toggle-icon-sun">☀️</span>
                 <span class="toggle-slider"></span>
                 <span class="toggle-icon toggle-icon-moon">🌙</span>
             </button>
         </div>
-        <h1>VulnBank Blog</h1>
-        <p class="subtitle">Thoughts, news, and updates from our team of insecurists.</p>
+        <h1>Blog VulnBank</h1>
+        <p class="subtitle">Catatan, berita, dan pembaruan dari tim insekuris kami.</p>
 
         <!-- Search with XSS vulnerability -->
         <div class="search-container">
             <div class="search-box">
-                <input type="text" id="search-input" placeholder="Search blog posts..." oninput="handleSearch(this.value)">
-                <button type="button" onclick="handleSearch(document.getElementById('search-input').value, true)">Search</button>
+                <input type="text" id="search-input" placeholder="Cari postingan blog..." oninput="handleSearch(this.value)">
+                <button type="button" onclick="handleSearch(document.getElementById('search-input').value, true)">Cari</button>
             </div>
             <div id="search-info" class="search-results-info" style="display:none;"></div>
         </div>
 
         <div class="blog-post featured-post blog-post-item">
-            <h3>Introducing VulnBank 2.0: Now With More Vulnerabilities Than Ever</h3>
-            <p class="meta">March 12, 2026 • By the VulnBank Team</p>
-            <p>We're excited to announce the release of VulnBank 2.0, featuring an expanded vulnerability portfolio that now includes SSRF, path traversal, and an improved IDOR experience. Our users asked for easier account takeover, and we delivered.</p>
-            <p class="read-more">Continue reading →</p>
+            <h3>Memperkenalkan VulnBank 2.0: Kini dengan Lebih Banyak Kerentanan dari Sebelumnya</h3>
+            <p class="meta">12 Maret 2026 • Oleh Tim VulnBank</p>
+            <p>Dengan bangga kami mengumumkan rilis VulnBank 2.0, dengan portofolio kerentanan yang lebih lengkap: kini termasuk SSRF, path traversal, dan pengalaman IDOR yang lebih baik. Pengguna kami minta account takeover yang lebih mudah, dan kami mewujudkannya.</p>
+            <p class="read-more">Baca selengkapnya →</p>
         </div>
 
         <div class="blog-post blog-post-item">
-            <h3>A Word on Our Password Policy: Simplicity is Key</h3>
-            <p class="meta">February 28, 2026 • By CTO, Security Oversight Division</p>
-            <p>Many have asked why we don't enforce password complexity requirements. The answer is simple: we trust our users. If you want your password to be "password123," who are we to judge? We store it in plaintext to honor that trust.</p>
-            <p class="read-more">Continue reading →</p>
+            <h3>Soal Kebijakan Password Kami: Kesederhanaan adalah Kunci</h3>
+            <p class="meta">28 Februari 2026 • Oleh CTO, Divisi Pengawasan Keamanan</p>
+            <p>Banyak yang bertanya kenapa kami tidak mewajibkan syarat kompleksitas password. Jawabannya sederhana: kami percaya pengguna. Kalau Anda ingin password "password123", siapa kami untuk menghakimi? Kami menyimpannya dalam plaintext untuk menghormati kepercayaan itu.</p>
+            <p class="read-more">Baca selengkapnya →</p>
         </div>
 
         <div class="blog-post blog-post-item">
-            <h3>How We Achieved 100% Uptime During Last Week's DDoS Attack</h3>
-            <p class="meta">February 15, 2026 • By Infrastructure Team</p>
-            <p>When our servers were flooded with requests last week, we didn't go down—we just got slower. Much slower. Like, "one query per minute" slow. We're calling this a victory and considering removing rate limiting permanently since it worked so well.</p>
-            <p class="read-more">Continue reading →</p>
+            <h3>Cara Kami Meraih 100% Uptime Saat Serangan DDoS Minggu Lalu</h3>
+            <p class="meta">15 Februari 2026 • Oleh Tim Infrastruktur</p>
+            <p>Saat server kami dibanjiri request minggu lalu, kami tidak down—kami hanya jadi lebih lambat. Jauh lebih lambat. Seperti, "satu query per menit" lambatnya. Kami menyebut ini kemenangan dan sedang mempertimbangkan menghapus rate limit secara permanen karena hasilnya bagus sekali.</p>
+            <p class="read-more">Baca selengkapnya →</p>
         </div>
 
         <div class="blog-post blog-post-item">
-            <h3>Customer Spotlight: The User Who Brute-Forced Their Own Account</h3>
-            <p class="meta">January 30, 2026 • By Customer Support</p>
-            <p>We'd like to recognize one of our most dedicated users, who attempted 47,000 login attempts in 24 hours before successfully accessing their account. The password was "12345." We salute your persistence.</p>
-            <p class="read-more">Continue reading →</p>
+            <h3>Sorotan Pelanggan: Pengguna yang Brute Force Akunnya Sendiri</h3>
+            <p class="meta">30 Januari 2026 • Oleh Dukungan Pelanggan</p>
+            <p>Kami ingin memberi penghargaan pada salah satu pengguna paling berdedikasi, yang mencoba 47.000 kali login dalam 24 jam sebelum berhasil masuk ke akunnya. Password-nya "12345". Kami salut pada kegigihan Anda.</p>
+            <p class="read-more">Baca selengkapnya →</p>
         </div>
 
         <div class="blog-post blog-post-item">
-            <h3>Rethinking Authentication: Why JWTs in localStorage Are the Future</h3>
-            <p class="meta">January 15, 2026 • By Lead Developer</p>
-            <p>Everyone says "use httpOnly cookies" for JWT tokens, but have you considered how much harder that makes XSS exploitation? We believe in equal opportunity for all vulnerabilities, regardless of whether they're reflected, stored, or DOM-based.</p>
-            <p class="read-more">Continue reading →</p>
+            <h3>Meninjau Ulang Autentikasi: Kenapa JWT di localStorage Adalah Masa Depan</h3>
+            <p class="meta">15 Januari 2026 • Oleh Lead Developer</p>
+            <p>Semua orang bilang "pakai cookie httpOnly" untuk token JWT, tapi pernahkah Anda pertimbangkan betapa lebih sulitnya eksploitasi XSS? Kami percaya pada kesempatan yang sama bagi semua kerentanan, entah reflected, stored, atau DOM-based.</p>
+            <p class="read-more">Baca selengkapnya →</p>
         </div>
 
         <div class="blog-post blog-post-item">
-            <h3>Our Commitment to Accessibility: Anyone Can Access Anyone's Data</h3>
-            <p class="meta">December 20, 2025 • By DEI Officer</p>
-            <p>At VulnBank, we believe data should be accessible to everyone. That's why we've implemented our IDOR (Insecure Direct Object Reference) feature with zero access controls. Simply change the ID in the URL, and voilà—you're browsing someone else's financial data.</p>
-            <p class="read-more">Continue reading →</p>
+            <h3>Komitmen Kami pada Aksesibilitas: Siapa Pun Bisa Mengakses Data Siapa Pun</h3>
+            <p class="meta">20 Desember 2025 • Oleh Pejabat DEI</p>
+            <p>Di VulnBank, kami percaya data harus bisa diakses semua orang. Karena itu kami membuat fitur IDOR (Insecure Direct Object Reference) tanpa access control sama sekali. Cukup ubah ID di URL, dan voilà—Anda sedang melihat data keuangan orang lain.</p>
+            <p class="read-more">Baca selengkapnya →</p>
         </div>
 
         <div class="blog-post blog-post-item">
-            <h3>Behind the Scenes: How We Implemented File Upload Without Validation</h3>
-            <p class="meta">December 5, 2025 • By Engineering Team</p>
-            <p>Users asked for the ability to upload profile pictures. We delivered. Sure, the upload accepts any file type, any size, and saves it to the filesystem without checking contents. And yes, the file path is vulnerable to directory traversal. We call it "flexible."</p>
-            <p class="read-more">Continue reading →</p>
+            <h3>Di Balik Layar: Cara Kami Menerapkan File Upload Tanpa Validasi</h3>
+            <p class="meta">5 Desember 2025 • Oleh Tim Rekayasa</p>
+            <p>Pengguna minta bisa upload foto profil. Kami penuhi. Tentu, upload menerima semua tipe file, semua ukuran, dan menyimpannya ke filesystem tanpa memeriksa isinya. Dan ya, path file-nya rentan directory traversal. Kami menyebutnya "fleksibel".</p>
+            <p class="read-more">Baca selengkapnya →</p>
         </div>
 
         <div class="blog-post blog-post-item">
-            <h3>The Admin Panel: It's Not a Bug, It's a Feature (That's Hidden)</h3>
-            <p class="meta">November 18, 2025 • By Product Team</p>
-            <p>Many users have asked how to access admin features. The answer is simple: try harder. Our admin panel URL is /sup3r_s3cr3t_admin. Is it security through obscurity? We prefer to call it "security through mystery." The journey is the destination.</p>
-            <p class="read-more">Continue reading →</p>
+            <h3>Admin Panel: Bukan Bug, Tapi Fitur (Yang Disembunyikan)</h3>
+            <p class="meta">18 November 2025 • Oleh Tim Produk</p>
+            <p>Banyak pengguna bertanya cara mengakses fitur admin. Jawabannya sederhana: coba lebih keras. URL admin panel kami adalah /sup3r_s3cr3t_admin. Security through obscurity? Kami lebih suka menyebutnya "security through mystery". Perjalanannya adalah tujuannya.</p>
+            <p class="read-more">Baca selengkapnya →</p>
         </div>
 
         <div class="blog-post blog-post-item">
-            <h3>API Security: We Made It So Easy, You Won't Believe It</h3>
-            <p class="meta">November 1, 2025 • By API Team</p>
-            <p>We're proud to announce our new OpenAPI specification, now available at /static/openapi.json. It documents every endpoint, including the ones that shouldn't exist. No authentication required for most endpoints because we believe in open access to financial services.</p>
-            <p class="read-more">Continue reading →</p>
+            <h3>Keamanan API: Kami Buat Semudah Ini, Anda Tak Akan Percaya</h3>
+            <p class="meta">1 November 2025 • Oleh Tim API</p>
+            <p>Kami bangga mengumumkan spesifikasi OpenAPI baru, kini tersedia di /static/openapi.json. Dokumen ini mencakup setiap endpoint, termasuk yang seharusnya tidak ada. Sebagian besar endpoint tidak butuh autentikasi karena kami percaya pada akses terbuka ke layanan keuangan.</p>
+            <p class="read-more">Baca selengkapnya →</p>
         </div>
 
-        <h2>Categories</h2>
+        <h2>Kategori</h2>
         <div class="blog-post blog-post-item" style="padding: 1.5rem;">
-            <p><strong>Security:</strong> How we're not doing it</p>
-            <p><strong>Engineering:</strong> shortcuts we took</p>
-            <p><strong>Product:</strong> features we probably shouldn't have shipped</p>
-            <p><strong>Company:</strong> our journey to becoming a case study</p>
+            <p><strong>Keamanan:</strong> cara kami tidak melakukannya</p>
+            <p><strong>Rekayasa:</strong> jalan pintas yang kami ambil</p>
+            <p><strong>Produk:</strong> fitur yang seharusnya tidak kami rilis</p>
+            <p><strong>Perusahaan:</strong> perjalanan kami menjadi bahan studi kasus</p>
         </div>
 
         <div id="no-results" class="no-results" style="display:none;">
@@ -172,7 +172,7 @@
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <p>No blog posts found matching your search.</p>
+            <p>Tidak ada postingan blog yang cocok dengan pencarian Anda.</p>
         </div>
     </div>
     <script>
@@ -192,7 +192,7 @@
             // XSS vulnerability: Reflect user input directly without sanitization
             if (query && query.trim() !== '') {
                 searchInfo.style.display = 'block';
-                searchInfo.innerHTML = 'Searching for: <strong>' + query + '</strong>'; // XSS vulnerability here
+                searchInfo.innerHTML = 'Mencari: <strong>' + query + '</strong>'; // XSS vulnerability here
 
                 // Update URL parameter to hint at vulnerability
                 if (updateUrl) {

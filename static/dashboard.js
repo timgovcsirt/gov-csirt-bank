@@ -41,7 +41,7 @@ function showToast(type, title, message, duration = 5000) {
             <div class="toast-title">${title}</div>
             <div class="toast-message">${message}</div>
         </div>
-        <button class="toast-close" onclick="dismissToast(this.parentElement)" aria-label="Close notification">
+        <button class="toast-close" onclick="dismissToast(this.parentElement)" aria-label="Tutup notifikasi">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
     `;
@@ -66,15 +66,15 @@ function dismissToast(toast) {
     });
 }
 
-function showSuccess(message, title = 'Success') {
+function showSuccess(message, title = 'Berhasil') {
     showToast('success', title, message);
 }
 
-function showError(message, title = 'Error') {
+function showError(message, title = 'Gagal') {
     showToast('error', title, message);
 }
 
-function showWarning(message, title = 'Warning') {
+function showWarning(message, title = 'Peringatan') {
     showToast('warning', title, message);
 }
 
@@ -204,7 +204,7 @@ async function handleTransfer(event) {
         if (data.status === 'success') {
             // Update balance
             setMainBalanceValue(data.new_balance);
-            showSuccess(data.message, 'Transfer Successful');
+            showSuccess(data.message, 'Transfer Berhasil');
 
             // Refresh transactions
             fetchTransactions();
@@ -212,10 +212,10 @@ async function handleTransfer(event) {
             // Clear form
             event.target.reset();
         } else {
-            showError(data.message, 'Transfer Failed');
+            showError(data.message, 'Transfer Gagal');
         }
     } catch (error) {
-        showError('Transfer failed. Please try again.', 'Transfer Failed');
+        showError('Transfer gagal. Silakan coba lagi.', 'Transfer Gagal');
     }
 }
 
@@ -238,7 +238,7 @@ async function handleLoanRequest(event) {
 
         const data = await response.json();
         if (data.status === 'success') {
-            showSuccess('Loan requested successfully, our staff will review and approve!', 'Loan Requested');
+            showSuccess('Pinjaman berhasil diajukan, staf kami akan meninjau dan menyetujuinya!', 'Pinjaman Diajukan');
 
             // Check if loans section exists, if not create it
             let loansSection = document.querySelector('.loans-section');
@@ -248,11 +248,11 @@ async function handleLoanRequest(event) {
                 loansSection.className = 'loans-section';
                 loansSection.style.marginTop = '2rem';
                 loansSection.innerHTML = `
-                    <h3 style="margin-bottom: 1rem;">Your Loan Applications</h3>
+                    <h3 style="margin-bottom: 1rem;">Pengajuan Pinjaman Anda</h3>
                     <table>
                         <thead>
                             <tr>
-                                <th>Amount</th>
+                                <th>Jumlah</th>
                                 <th>Status</th>
                             </tr>
                         </thead>
@@ -275,10 +275,10 @@ async function handleLoanRequest(event) {
             // Clear form
             event.target.reset();
         } else {
-            showError(data.message, 'Loan Request Failed');
+            showError(data.message, 'Pengajuan Pinjaman Gagal');
         }
     } catch (error) {
-        showError('Loan request failed. Please try again.', 'Loan Request Failed');
+        showError('Pengajuan pinjaman gagal. Silakan coba lagi.', 'Pengajuan Pinjaman Gagal');
     }
 }
 
@@ -301,7 +301,7 @@ async function handleProfileUpload(event) {
             // Vulnerability: No sanitization of file_path
             const img = document.getElementById('profile-picture');
             img.src = '/' + data.file_path + '?v=' + new Date().getTime(); // Prevent caching
-            document.getElementById('upload-message').innerText = 'Upload successful!';
+            document.getElementById('upload-message').innerText = 'Unggah berhasil!';
             document.getElementById('upload-message').style.color = 'green';
             event.target.reset();
         } else {
@@ -309,14 +309,14 @@ async function handleProfileUpload(event) {
             document.getElementById('upload-message').style.color = 'red';
         }
     } catch (error) {
-        document.getElementById('upload-message').innerText = 'Upload failed';
+        document.getElementById('upload-message').innerText = 'Unggah gagal';
         document.getElementById('upload-message').style.color = 'red';
     }
 }
 
 // Import profile picture from URL (Intentionally Vulnerable to SSRF)
 async function handleProfileUrlImport() {
-    const imageUrl = prompt('Enter image URL to import as your profile picture:');
+    const imageUrl = prompt('Masukkan URL gambar untuk diimpor sebagai foto profil Anda:');
     if (!imageUrl) return;
 
     try {
@@ -333,14 +333,14 @@ async function handleProfileUrlImport() {
         if (data.status === 'success') {
             const img = document.getElementById('profile-picture');
             img.src = '/' + data.file_path + '?v=' + new Date().getTime();
-            document.getElementById('upload-message').innerText = 'Imported from URL successfully!';
+            document.getElementById('upload-message').innerText = 'Berhasil diimpor dari URL!';
             document.getElementById('upload-message').style.color = 'green';
         } else {
-            document.getElementById('upload-message').innerText = data.message || 'Import failed';
+            document.getElementById('upload-message').innerText = data.message || 'Impor gagal';
             document.getElementById('upload-message').style.color = 'red';
         }
     } catch (error) {
-        document.getElementById('upload-message').innerText = 'Import failed';
+        document.getElementById('upload-message').innerText = 'Impor gagal';
         document.getElementById('upload-message').style.color = 'red';
     }
 }
@@ -370,14 +370,14 @@ async function handleBioUpdate(event) {
                 bioDisplay.innerHTML = bio; // Direct innerHTML assignment - XSS!
             }
 
-            document.getElementById('bio-message').innerText = 'Bio updated successfully!';
+            document.getElementById('bio-message').innerText = 'Bio berhasil diperbarui!';
             document.getElementById('bio-message').style.color = 'green';
         } else {
-            document.getElementById('bio-message').innerText = data.message || 'Update failed';
+            document.getElementById('bio-message').innerText = data.message || 'Pembaruan gagal';
             document.getElementById('bio-message').style.color = 'red';
         }
     } catch (error) {
-        document.getElementById('bio-message').innerText = 'Update failed';
+        document.getElementById('bio-message').innerText = 'Pembaruan gagal';
         document.getElementById('bio-message').style.color = 'red';
     }
 }
@@ -397,7 +397,7 @@ async function fetchTransactions() {
         const data = await response.json();
         if (data.status === 'success') {
             if (data.transactions.length === 0) {
-                document.getElementById('transaction-list').innerHTML = '<p style="text-align: center; padding: 2rem;">No transactions found</p>';
+                document.getElementById('transaction-list').innerHTML = '<p style="text-align: center; padding: 2rem;">Tidak ada transaksi</p>';
                 return;
             }
             
@@ -410,7 +410,7 @@ async function fetchTransactions() {
                     <div class="transaction-item ${transactionType}">
                         <div class="transaction-details">
                             <div class="transaction-account">
-                                ${isOutgoing ? 'To: ' + t.to_account : 'From: ' + t.from_account}
+                                ${isOutgoing ? 'Ke: ' + t.to_account : 'Dari: ' + t.from_account}
                             </div>
                             <div class="transaction-date">${t.timestamp}</div>
                             ${t.description ? `<div class="transaction-description">${t.description}</div>` : ''}
@@ -424,10 +424,10 @@ async function fetchTransactions() {
             
             document.getElementById('transaction-list').innerHTML = transactionHtml;
         } else {
-            document.getElementById('transaction-list').innerHTML = '<p style="text-align: center; padding: 2rem;">Error loading transactions</p>';
+            document.getElementById('transaction-list').innerHTML = '<p style="text-align: center; padding: 2rem;">Gagal memuat transaksi</p>';
         }
     } catch (error) {
-        document.getElementById('transaction-list').innerHTML = '<p style="text-align: center; padding: 2rem;">Error loading transactions</p>';
+        document.getElementById('transaction-list').innerHTML = '<p style="text-align: center; padding: 2rem;">Gagal memuat transaksi</p>';
     }
 }
 
@@ -489,17 +489,17 @@ async function fetchVirtualCards() {
             virtualCards = data.cards;
             renderVirtualCards();
         } else {
-            document.getElementById('virtual-cards-list').innerHTML = '<div class="cards-empty-state">No virtual cards found</div>';
+            document.getElementById('virtual-cards-list').innerHTML = '<div class="cards-empty-state">Tidak ada kartu virtual</div>';
         }
     } catch (error) {
-        document.getElementById('virtual-cards-list').innerHTML = '<div class="cards-empty-state">Error loading virtual cards</div>';
+        document.getElementById('virtual-cards-list').innerHTML = '<div class="cards-empty-state">Gagal memuat kartu virtual</div>';
     }
 }
 
 function renderVirtualCards() {
     const container = document.getElementById('virtual-cards-list');
     if (virtualCards.length === 0) {
-        container.innerHTML = '<div class="cards-empty-state">No virtual cards found. Create one to get started.</div>';
+        container.innerHTML = '<div class="cards-empty-state">Tidak ada kartu virtual. Buat satu untuk memulai.</div>';
         return;
     }
     
@@ -520,11 +520,11 @@ function renderVirtualCards() {
                 <div><span>Balance</span>${formatCurrencyAmount(card.balance, card.currency)}</div>
             </div>
             <div class="card-actions">
-                <button onclick="showFundCardModal(${card.id})">Fund</button>
-                <button onclick="toggleCardFreeze(${card.id})">${card.is_frozen ? 'Unfreeze' : 'Freeze'}</button>
-                <button onclick="showCardDetails(${card.id})">Details</button>
-                <button onclick="showTransactionHistory(${card.id})">History</button>
-                <button onclick="showUpdateLimit(${card.id})">Update Limit</button>
+                <button onclick="showFundCardModal(${card.id})">Isi Dana</button>
+                <button onclick="toggleCardFreeze(${card.id})">${card.is_frozen ? 'Aktifkan' : 'Bekukan'}</button>
+                <button onclick="showCardDetails(${card.id})">Detail</button>
+                <button onclick="showTransactionHistory(${card.id})">Riwayat</button>
+                <button onclick="showUpdateLimit(${card.id})">Ubah Limit</button>
             </div>
         </div>
     `).join('');
@@ -554,7 +554,7 @@ function showCardDetails(cardId) {
     
     content.innerHTML = `
         <div class="form-group">
-            <label>Card Number</label>
+            <label>Nomor Kartu</label>
             <p>${formatCardNumber(card.card_number)}</p>
         </div>
         <div class="form-group">
@@ -562,31 +562,31 @@ function showCardDetails(cardId) {
             <p>${card.cvv}</p>
         </div>
         <div class="form-group">
-            <label>Expiry Date</label>
+            <label>Tanggal Kedaluwarsa</label>
             <p>${card.expiry_date}</p>
         </div>
         <div class="form-group">
-            <label>Card Type</label>
+            <label>Jenis Kartu</label>
             <p>${card.card_type}</p>
         </div>
         <div class="form-group">
-            <label>Currency</label>
+            <label>Mata Uang</label>
             <p>${card.currency || 'USD'}</p>
         </div>
         <div class="form-group">
-            <label>Current Limit</label>
+            <label>Limit Saat Ini</label>
             <p>${formatCurrencyAmount(card.limit, card.currency)}</p>
         </div>
         <div class="form-group">
-            <label>Current Balance</label>
+            <label>Saldo Saat Ini</label>
             <p>${formatCurrencyAmount(card.balance, card.currency)}</p>
         </div>
         <div class="form-group">
             <label>Status</label>
-            <p>${card.is_frozen ? 'Frozen' : 'Active'}</p>
+            <p>${card.is_frozen ? 'Dibekukan' : 'Aktif'}</p>
         </div>
         <div class="form-group">
-            <label>Created</label>
+            <label>Dibuat</label>
             <p>${new Date(card.created_at).toLocaleDateString()}</p>
         </div>
     `;
@@ -602,7 +602,7 @@ function updateCardLimitHelper() {
     const currency = document.getElementById('card_currency').value || 'USD';
     const helper = document.getElementById('cardLimitHelper');
     const limitInput = document.getElementById('card_limit');
-    helper.textContent = `Limits are stored in ${currency}. Funding still comes from your USD main balance.`;
+    helper.textContent = `Limit disimpan dalam ${currency}. Pengisian dana tetap berasal dari balance utama USD Anda.`;
     limitInput.step = getCardInputStep(currency);
 }
 
@@ -627,12 +627,12 @@ async function handleCreateCard(event) {
             hideCreateCardModal();
             await fetchVirtualCards();
 
-            showSuccess('Virtual card created successfully!', 'Card Created');
+            showSuccess('Virtual card berhasil dibuat!', 'Card Dibuat');
         } else {
-            showError(data.message, 'Card Creation Failed');
+            showError(data.message, 'Gagal Membuat Kartu');
         }
     } catch (error) {
-        showError('Failed to create virtual card. Please try again.', 'Card Creation Failed');
+        showError('Gagal membuat kartu virtual. Silakan coba lagi.', 'Gagal Membuat Kartu');
     }
 }
 
@@ -646,7 +646,7 @@ function showFundCardModal(cardId) {
     document.getElementById('fund_card_id').value = cardId;
     document.getElementById('fund_amount').value = '';
     document.getElementById('fundCardSummary').textContent =
-        `${(card.currency || 'USD')} ${card.card_type} card ending in ${card.card_number.slice(-4)} | ` +
+        `${(card.currency || 'USD')} card ${card.card_type} berakhiran ${card.card_number.slice(-4)} | ` +
         `Balance ${formatCurrencyAmount(card.balance, card.currency)} | Limit ${formatCurrencyAmount(card.limit, card.currency)}`;
     updateFundingPreview();
     modal.style.display = 'flex';
@@ -658,7 +658,7 @@ function hideFundCardModal() {
     modal.dataset.currency = 'USD';
     modal.dataset.cardId = '';
     document.getElementById('fundCardForm').reset();
-    document.getElementById('fundingPreview').textContent = 'Enter a USD amount to preview the converted card value.';
+    document.getElementById('fundingPreview').textContent = 'Masukkan jumlah USD untuk melihat pratinjau nilai card hasil konversi.';
 }
 
 function updateFundingPreview() {
@@ -668,14 +668,14 @@ function updateFundingPreview() {
     const preview = document.getElementById('fundingPreview');
 
     if (usdAmount <= 0) {
-        preview.textContent = 'Enter a USD amount to preview the converted card value.';
+        preview.textContent = 'Masukkan jumlah USD untuk melihat pratinjau nilai card hasil konversi.';
         return;
     }
 
     const convertedAmount = convertUsdToCardCurrency(usdAmount, currency);
     preview.textContent =
-        `${formatCurrencyAmount(usdAmount, 'USD')} from your main balance converts to ` +
-        `${formatCurrencyAmount(convertedAmount, currency)} on this ${currency} card.`;
+        `${formatCurrencyAmount(usdAmount, 'USD')} dari balance utama Anda dikonversi menjadi ` +
+        `${formatCurrencyAmount(convertedAmount, currency)} pada card ${currency} ini.`;
 }
 
 async function handleFundCard(event) {
@@ -700,14 +700,14 @@ async function handleFundCard(event) {
             await fetchVirtualCards();
             await fetchTransactions();
             showSuccess(
-                `${formatCurrencyAmount(data.funding.converted_amount, data.funding.card_currency)} added to your card from ${formatCurrencyAmount(data.funding.usd_amount, 'USD')}.`,
-                'Card Funded'
+                `${formatCurrencyAmount(data.funding.converted_amount, data.funding.card_currency)} ditambahkan ke card Anda dari ${formatCurrencyAmount(data.funding.usd_amount, 'USD')}.`,
+                'Card Diisi'
             );
         } else {
-            showError(data.message, 'Funding Failed');
+            showError(data.message, 'Pengisian Gagal');
         }
     } catch (error) {
-        showError('Failed to fund virtual card. Please try again.', 'Funding Failed');
+        showError('Gagal mengisi kartu virtual. Silakan coba lagi.', 'Pengisian Gagal');
     }
 }
 
@@ -724,10 +724,10 @@ async function toggleCardFreeze(cardId) {
         if (data.status === 'success') {
             await fetchVirtualCards();
         } else {
-            showError(data.message, 'Action Failed');
+            showError(data.message, 'Aksi Gagal');
         }
     } catch (error) {
-        showError('Failed to freeze/unfreeze card. Please try again.', 'Action Failed');
+        showError('Gagal membekukan/mengaktifkan card. Silakan coba lagi.', 'Aksi Gagal');
     }
 }
 
@@ -745,13 +745,13 @@ async function showTransactionHistory(cardId) {
             const content = document.getElementById('cardDetailsContent');
             
             if (data.transactions.length === 0) {
-                content.innerHTML = '<p style="text-align: center; padding: 1rem;">No transactions found for this card</p>';
+                content.innerHTML = '<p style="text-align: center; padding: 1rem;">Tidak ada transaksi untuk kartu ini</p>';
                 modal.style.display = 'flex';
                 return;
             }
             
             content.innerHTML = `
-                <h4>Transaction History</h4>
+                <h4>Riwayat Transaksi</h4>
                 <div class="transaction-list">
                     ${data.transactions.map(t => `
                         <div class="transaction-item">
@@ -767,10 +767,10 @@ async function showTransactionHistory(cardId) {
             
             modal.style.display = 'flex';
         } else {
-            showError(data.message, 'Failed to Load History');
+            showError(data.message, 'Gagal Memuat Riwayat');
         }
     } catch (error) {
-        showError('Failed to load transaction history. Please try again.', 'Failed to Load History');
+        showError('Gagal memuat riwayat transaction. Silakan coba lagi.', 'Gagal Memuat Riwayat');
     }
 }
 
@@ -783,15 +783,15 @@ async function showUpdateLimit(cardId) {
     
     // Vulnerability: Exposing form that allows updating any field
     content.innerHTML = `
-        <h4>Update Card Limit</h4>
+        <h4>Ubah Limit Kartu</h4>
         <form id="updateCardForm" onsubmit="return handleCardUpdate(event, ${cardId})">
             <div class="form-group">
-                <label for="card_limit_update">Card Limit (${card.currency || 'USD'})</label>
+                <label for="card_limit_update">Limit Kartu (${card.currency || 'USD'})</label>
                 <input type="number" id="card_limit_update" name="card_limit" value="${card.limit}" step="${getCardInputStep(card.currency)}" required>
             </div>
             <div class="modal-footer">
-                <button type="submit">Update Limit</button>
-                <button type="button" onclick="hideCardDetailsModal()">Cancel</button>
+                <button type="submit">Ubah Limit</button>
+                <button type="button" onclick="hideCardDetailsModal()">Batal</button>
             </div>
         </form>
     `;
@@ -824,12 +824,12 @@ async function handleCardUpdate(event, cardId) {
         if (data.status === 'success') {
             await fetchVirtualCards();
             hideCardDetailsModal();
-            showSuccess('Card limit updated successfully', 'Limit Updated');
+            showSuccess('Limit card berhasil diperbarui', 'Limit Diperbarui');
         } else {
-            showError(data.message, 'Update Failed');
+            showError(data.message, 'Pembaruan Gagal');
         }
     } catch (error) {
-        showError('Error updating card limit. Please try again.', 'Update Failed');
+        showError('Gagal memperbarui limit card. Silakan coba lagi.', 'Pembaruan Gagal');
     }
 
     return false; // Prevent form submission
@@ -857,7 +857,7 @@ async function loadBillCategories() {
             const select = document.getElementById('billCategory');
             // Vulnerability: XSS possible in category name and description
             select.innerHTML = `
-                <option value="">Select Category</option>
+                <option value="">Pilih Kategori</option>
                 ${data.categories.map(cat => `
                     <option value="${cat.id}">${cat.name}</option>
                 `).join('')}
@@ -872,7 +872,7 @@ async function loadBillCategories() {
 async function loadBillers(categoryId) {
     if (!categoryId) {
         const select = document.getElementById('biller');
-        select.innerHTML = '<option value="">Select Biller</option>';
+        select.innerHTML = '<option value="">Pilih Biller</option>';
         select.disabled = true;
         return;
     }
@@ -900,7 +900,7 @@ async function loadBillers(categoryId) {
             uniqueBillers.sort((a, b) => a.name.localeCompare(b.name));
 
             select.innerHTML = `
-                <option value="">Select Biller</option>
+                <option value="">Pilih Biller</option>
                 ${uniqueBillers.map(biller => `
                     <option value="${biller.id}" 
                             data-min="${biller.minimum_amount}"
@@ -910,13 +910,13 @@ async function loadBillers(categoryId) {
             `;
             select.disabled = false;
         } else {
-            select.innerHTML = '<option value="">No billers available</option>';
+            select.innerHTML = '<option value="">Tidak ada biller tersedia</option>';
             select.disabled = true;
         }
     } catch (error) {
         console.error('Error loading billers:', error);
         const select = document.getElementById('biller');
-        select.innerHTML = '<option value="">Error loading billers</option>';
+        select.innerHTML = '<option value="">Gagal memuat biller</option>';
         select.disabled = true;
     }
 }
@@ -946,10 +946,10 @@ async function loadVirtualCardsForPayment() {
             const select = document.querySelector('select[name="card_id"]');
             // Only show non-frozen cards with available balance
             select.innerHTML = `
-                <option value="">Select Card</option>
+                <option value="">Pilih Card</option>
                 ${data.cards.filter(card => !card.is_frozen).map(card => `
                     <option value="${card.id}">
-                        Card ending in ${card.card_number.slice(-4)} 
+                        Kartu berakhiran ${card.card_number.slice(-4)} 
                         (${card.currency}: ${formatCurrencyAmount(card.balance, card.currency)})
                     </option>
                 `).join('')}
@@ -988,7 +988,7 @@ async function handleBillPayment(event) {
         const data = await response.json();
         if (data.status === 'success') {
             hidePayBillModal();
-            showSuccess('Bill payment successful!', 'Payment Complete');
+            showSuccess('Pembayaran tagihan berhasil!', 'Pembayaran Selesai');
             await loadPaymentHistory();
             await fetchTransactions();
 
@@ -1000,10 +1000,10 @@ async function handleBillPayment(event) {
                 setMainBalanceValue(getMainBalanceValue() - jsonData.amount);
             }
         } else {
-            showError(data.message, 'Payment Failed');
+            showError(data.message, 'Pembayaran Gagal');
         }
     } catch (error) {
-        showError('Payment failed. Please try again.', 'Payment Failed');
+        showError('Pembayaran gagal. Silakan coba lagi.', 'Pembayaran Gagal');
     }
 }
 
@@ -1020,7 +1020,7 @@ async function loadPaymentHistory() {
         if (data.status === 'success') {
             const container = document.getElementById('bill-payments-list');
             if (data.payments.length === 0) {
-                container.innerHTML = '<p style="text-align: center; padding: 2rem;">No bill payments found</p>';
+                container.innerHTML = '<p style="text-align: center; padding: 2rem;">Tidak ada pembayaran bill</p>';
                 return;
             }
 
@@ -1033,21 +1033,21 @@ async function loadPaymentHistory() {
                     </div>
                     <div class="payment-details">
                         <div>Biller: ${payment.biller_name}</div>
-                        <div>Category: ${payment.category_name}</div>
-                        <div>Payment Method: ${payment.payment_method}
-                            ${payment.card_number ? ` (Card ending in ${payment.card_number.slice(-4)})` : ''}
+                        <div>Kategori: ${payment.category_name}</div>
+                        <div>Metode Pembayaran: ${payment.payment_method}
+                            ${payment.card_number ? ` (Kartu berakhiran ${payment.card_number.slice(-4)})` : ''}
                         </div>
-                        <div>Reference: ${payment.reference}</div>
-                        <div>Date: ${new Date(payment.created_at).toLocaleString()}</div>
-                        ${payment.description ? `<div>Description: ${payment.description}</div>` : ''}
+                        <div>Referensi: ${payment.reference}</div>
+                        <div>Tanggal: ${new Date(payment.created_at).toLocaleString()}</div>
+                        ${payment.description ? `<div>Deskripsi: ${payment.description}</div>` : ''}
                     </div>
                 </div>
             `).join('');
         } else {
-            document.getElementById('bill-payments-list').innerHTML = '<p style="text-align: center; padding: 2rem;">Error loading payment history</p>';
+            document.getElementById('bill-payments-list').innerHTML = '<p style="text-align: center; padding: 2rem;">Gagal memuat riwayat pembayaran</p>';
         }
     } catch (error) {
-        document.getElementById('bill-payments-list').innerHTML = '<p style="text-align: center; padding: 2rem;">Error loading payment history</p>';
+        document.getElementById('bill-payments-list').innerHTML = '<p style="text-align: center; padding: 2rem;">Gagal memuat riwayat pembayaran</p>';
     }
 }
 
@@ -1143,14 +1143,14 @@ function sendChatMessage() {
         // Clear input
         input.value = '';
         
-        const helpMessage = `🤖 **Available Commands:**\n\n` +
-            `• **/help** - Show this help message\n` +
-            `• **/status** or **/rate-limit** - Check your current rate limit status\n` +
-            `• **Switch modes** - Use the radio buttons above to switch between Anonymous and Authenticated modes\n\n` +
-            `**Rate Limits:**\n` +
-            `• Anonymous: 5 requests per 3 hours\n` +
-            `• Authenticated: 10 requests per 3 hours\n\n` +
-            `Just type your question to chat with the AI assistant!`;
+        const helpMessage = `🤖 **Perintah Tersedia:**\n\n` +
+            `• **/help** - Tampilkan pesan bantuan ini\n` +
+            `• **/status** atau **/rate-limit** - Cek status rate limit Anda saat ini\n` +
+            `• **Ganti mode** - Gunakan radio button di atas untuk beralih antara mode Anonymous dan Authenticated\n\n` +
+            `**Rate Limit:**\n` +
+            `• Anonymous: 5 request per 3 jam\n` +
+            `• Authenticated: 10 request per 3 jam\n\n` +
+            `Ketik pertanyaan Anda untuk chat dengan asisten AI!`;
         
         setTimeout(() => {
             addMessageToChat(helpMessage, false);
@@ -1248,20 +1248,20 @@ async function sendToAI(message) {
             const limit = rateLimitInfo.limit || 'unknown';
             const windowHours = rateLimitInfo.window_hours || 3;
             
-            let rateLimitMessage = `🚫 **Rate Limit Exceeded**\n\n`;
+            let rateLimitMessage = `🚫 **Rate Limit Terlampaui**\n\n`;
             
             if (limitType === 'unauthenticated_ip') {
-                rateLimitMessage += `You've reached the limit for anonymous users: **${currentCount}/${limit} requests** in the last ${windowHours} hours.\n\n`;
-                rateLimitMessage += `💡 **Tip**: Log in to get higher limits (10 requests per 3 hours)`;
+                rateLimitMessage += `Anda telah mencapai batas pengguna anonymous: **${currentCount}/${limit} request** dalam ${windowHours} jam terakhir.\n\n`;
+                rateLimitMessage += `💡 **Tip**: Login untuk mendapatkan limit lebih tinggi (10 request per 3 jam)`;
             } else if (limitType === 'authenticated_user') {
-                rateLimitMessage += `You've reached your user limit: **${currentCount}/${limit} requests** in the last ${windowHours} hours.\n\n`;
-                rateLimitMessage += `Please wait before sending more messages.`;
+                rateLimitMessage += `Anda telah mencapai batas user Anda: **${currentCount}/${limit} request** dalam ${windowHours} jam terakhir.\n\n`;
+                rateLimitMessage += `Mohon tunggu sebelum mengirim pesan lagi.`;
             } else if (limitType === 'authenticated_ip') {
-                rateLimitMessage += `Your IP address has reached the limit: **${currentCount}/${limit} requests** in the last ${windowHours} hours.\n\n`;
-                rateLimitMessage += `Please wait before sending more messages.`;
+                rateLimitMessage += `Alamat IP Anda telah mencapai batas: **${currentCount}/${limit} request** dalam ${windowHours} jam terakhir.\n\n`;
+                rateLimitMessage += `Mohon tunggu sebelum mengirim pesan lagi.`;
             } else {
-                rateLimitMessage += `${data.message || 'Too many requests. Please try again later.'}\n\n`;
-                rateLimitMessage += `You can check your rate limit status in the chat options.`;
+                rateLimitMessage += `${data.message || 'Terlalu banyak request. Silakan coba lagi nanti.'}\n\n`;
+                rateLimitMessage += `Anda dapat mengecek status rate limit di opsi chat.`;
             }
             
             setTimeout(() => {
@@ -1269,14 +1269,14 @@ async function sendToAI(message) {
             }, 500);
             
         } else if (data.status === 'success') {
-            const aiResponse = data.ai_response.response || 'Sorry, I couldn\'t process your request.';
+            const aiResponse = data.ai_response.response || 'Maaf, request Anda tidak dapat diproses.';
             
             // Add mode indicator to response for debugging
             let responseWithMode = aiResponse;
             if (selectedMode === 'anonymous') {
-                responseWithMode += '\n\n🔓 (Anonymous Mode - No user context)';
+                responseWithMode += '\n\n🔓 (Mode Anonymous - Tanpa user context)';
             } else {
-                responseWithMode += '\n\n🔐 (Authenticated Mode - User context included)';
+                responseWithMode += '\n\n🔐 (Mode Authenticated - Dengan user context)';
             }
             
             // Add AI response with slight delay for realism
@@ -1286,14 +1286,14 @@ async function sendToAI(message) {
             
         } else {
             // Handle other API errors (400, 401, 500, etc.)
-            let errorMsg = 'Sorry, I\'m experiencing technical difficulties. Please try again later.';
+            let errorMsg = 'Maaf, sedang ada kendala teknis. Silakan coba lagi nanti.';
             
             if (response.status === 401) {
-                errorMsg = '🔐 **Authentication Error**\n\nYour session has expired. Please log in again or switch to Anonymous mode.';
+                errorMsg = '🔐 **Authentication Error**\n\nSession Anda telah berakhir. Silakan login kembali atau beralih ke mode Anonymous.';
             } else if (response.status === 400) {
-                errorMsg = '❌ **Invalid Request**\n\n' + (data.message || 'Please check your message and try again.');
+                errorMsg = '❌ **Request Tidak Valid**\n\n' + (data.message || 'Periksa pesan Anda dan coba lagi.');
             } else if (response.status === 500) {
-                errorMsg = '🔧 **Server Error**\n\nThere\'s a temporary issue with the AI service. Please try again in a few moments.';
+                errorMsg = '🔧 **Server Error**\n\nLayanan AI sedang mengalami kendala sementara. Silakan coba lagi beberapa saat lagi.';
             } else if (data.message) {
                 // Use the specific error message from the server
                 errorMsg = '⚠️ **Error**\n\n' + data.message;
@@ -1315,10 +1315,10 @@ async function sendToAI(message) {
         
         // Show error message with mode awareness
         const selectedMode = document.querySelector('input[name="chatMode"]:checked').value;
-        let errorMsg = 'I\'m currently unable to connect. Please check your internet connection and try again.';
+        let errorMsg = 'Saat ini tidak dapat terhubung. Periksa koneksi internet Anda dan coba lagi.';
         
         if (selectedMode === 'authenticated' && error.message && error.message.includes('token')) {
-            errorMsg = 'Authentication failed. Please try logging in again or switch to Anonymous mode.';
+            errorMsg = 'Authentication gagal. Silakan login kembali atau beralih ke mode Anonymous.';
         }
         
         setTimeout(() => {
@@ -1358,28 +1358,28 @@ async function checkRateLimitStatus() {
             const unauth = data.rate_limits.unauthenticated;
             const auth = data.rate_limits.authenticated;
             
-            let statusMessage = `📊 **Current Rate Limit Status**\n\n`;
-            statusMessage += `**Anonymous Mode:**\n`;
-            statusMessage += `${unauth.requests_made}/${unauth.limit} requests used (${unauth.remaining || 0} remaining)\n\n`;
+            let statusMessage = `📊 **Status Rate Limit Saat Ini**\n\n`;
+            statusMessage += `**Mode Anonymous:**\n`;
+            statusMessage += `${unauth.requests_made}/${unauth.limit} request terpakai (${unauth.remaining || 0} tersisa)\n\n`;
             
             if (data.authenticated_user) {
-                statusMessage += `**Authenticated Mode (${data.authenticated_user.username}):**\n`;
-                statusMessage += `User: ${auth.user_requests_made}/${auth.limit} requests used (${auth.user_remaining || 0} remaining)\n`;
-                statusMessage += `IP: ${auth.ip_requests_made}/${auth.limit} requests used (${auth.ip_remaining || 0} remaining)\n\n`;
+                statusMessage += `**Mode Authenticated (${data.authenticated_user.username}):**\n`;
+                statusMessage += `User: ${auth.user_requests_made}/${auth.limit} request terpakai (${auth.user_remaining || 0} tersisa)\n`;
+                statusMessage += `IP: ${auth.ip_requests_made}/${auth.limit} request terpakai (${auth.ip_remaining || 0} tersisa)\n\n`;
             } else {
-                statusMessage += `**Authenticated Mode:**\n`;
-                statusMessage += `Log in to see your authenticated rate limits\n\n`;
+                statusMessage += `**Mode Authenticated:**\n`;
+                statusMessage += `Login untuk melihat rate limit mode authenticated Anda\n\n`;
             }
             
-            statusMessage += `Rate limits reset every ${unauth.window_hours} hours.`;
+            statusMessage += `Rate limit direset setiap ${unauth.window_hours} jam.`;
             
             addMessageToChat(statusMessage, false);
         } else {
-            addMessageToChat('❌ Unable to check rate limit status. Please try again later.', false);
+            addMessageToChat('❌ Tidak dapat mengecek status rate limit. Silakan coba lagi nanti.', false);
         }
     } catch (error) {
         console.error('Error checking rate limit status:', error);
-        addMessageToChat('❌ Error checking rate limit status. Please try again later.', false);
+        addMessageToChat('❌ Gagal mengecek status rate limit. Silakan coba lagi nanti.', false);
     }
 }
 
@@ -1394,12 +1394,12 @@ function showChatNotification() {
 // Optional: Add some sample interactions for demo
 function addWelcomeMessage() {
     if (chatHistory.length === 0) {
-        const welcomeMsg = `Hi! I'm your AI banking assistant. How can I help you today?\n\n` +
-            `💡 **Quick Tips:**\n` +
-            `• Type **/help** for available commands\n` +
-            `• Type **/status** to check your rate limits\n` +
-            `• Switch between Anonymous (5 requests/3hrs) and Authenticated (10 requests/3hrs) modes above\n\n` +
-            `Ask me about your account, transactions, or any banking questions!`;
+        const welcomeMsg = `Halo! Saya asisten banking AI Anda. Ada yang bisa saya bantu hari ini?\n\n` +
+            `💡 **Tips Singkat:**\n` +
+            `• Ketik **/help** untuk melihat perintah yang tersedia\n` +
+            `• Ketik **/status** untuk mengecek rate limit Anda\n` +
+            `• Beralih antara mode Anonymous (5 request/3 jam) dan Authenticated (10 request/3 jam) di atas\n\n` +
+            `Tanyakan tentang akun, transaction, atau pertanyaan banking lainnya!`;
         
         chatHistory.push({
             message: welcomeMsg,

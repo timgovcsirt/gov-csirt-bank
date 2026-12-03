@@ -93,7 +93,7 @@ def merchant_required(f):
             if not merchant:
                 return jsonify({
                     'status': 'error',
-                    'message': 'Missing or invalid merchant credentials',
+                    'message': 'Kredensial merchant tidak ada atau tidak valid',
                     'accepted_auth_methods': [
                         'X-Merchant-Api-Key',
                         'Authorization: Bearer <merchant_jwt>'
@@ -103,7 +103,7 @@ def merchant_required(f):
             if not merchant.get('is_active'):
                 return jsonify({
                     'status': 'error',
-                    'message': 'Merchant account is inactive',
+                    'message': 'Akun merchant tidak aktif',
                     'merchant_id': merchant.get('id')
                 }), 403
 
@@ -167,7 +167,7 @@ def init_merchant_payment_routes(app):
             if not result:
                 return jsonify({
                     'status': 'error',
-                    'message': 'Failed to register merchant'
+                    'message': 'Gagal mendaftarkan merchant'
                 }), 500
 
             merchant = merchant_tuple_to_dict(result[0])
@@ -175,7 +175,7 @@ def init_merchant_payment_routes(app):
 
             return jsonify({
                 'status': 'success',
-                'message': 'Merchant registered successfully',
+                'message': 'Merchant berhasil didaftarkan',
                 'merchant': merchant,
                 'api_key': api_key,
                 'token': token,
@@ -216,7 +216,7 @@ def init_merchant_payment_routes(app):
             if not result:
                 return jsonify({
                     'status': 'error',
-                    'message': 'Invalid merchant credentials'
+                    'message': 'Kredensial merchant tidak valid'
                 }), 401
 
             merchant = merchant_tuple_to_dict(result[0])
@@ -224,7 +224,7 @@ def init_merchant_payment_routes(app):
 
             return jsonify({
                 'status': 'success',
-                'message': 'Merchant login successful',
+                'message': 'Login merchant berhasil',
                 'token': token,
                 'api_key': merchant['api_key'],
                 'merchant': merchant
@@ -260,7 +260,7 @@ def init_merchant_payment_routes(app):
             cvv = data.get('cvv')
             expiry_date = data.get('expiry_date')
             merchant_order_id = data.get('merchant_order_id')
-            description = data.get('description', 'Merchant payment')
+            description = data.get('description', 'Pembayaran merchant')
 
             # Vulnerability: Raw card details are queried directly and SQL injection is possible
             card_query = f"""
@@ -291,7 +291,7 @@ def init_merchant_payment_routes(app):
                 )
                 return jsonify({
                     'status': 'error',
-                    'message': 'Payment declined',
+                    'message': 'Pembayaran ditolak',
                     'payment_id': payment_id,
                     'failure_reason': 'invalid_card_number',
                     'debug_info': {
@@ -330,7 +330,7 @@ def init_merchant_payment_routes(app):
                 )
                 return jsonify({
                     'status': 'error',
-                    'message': 'Payment declined',
+                    'message': 'Pembayaran ditolak',
                     'payment_id': payment_id,
                     'failure_reason': failure_reason,
                     'debug_info': {
@@ -382,7 +382,7 @@ def init_merchant_payment_routes(app):
 
             return jsonify({
                 'status': 'success',
-                'message': 'Payment approved',
+                'message': 'Pembayaran disetujui',
                 'payment': {
                     'id': payment_id,
                     'merchant_id': current_merchant['id'],
@@ -460,7 +460,7 @@ def init_merchant_payment_routes(app):
             if not result:
                 return jsonify({
                     'status': 'error',
-                    'message': 'Payment not found',
+                    'message': 'Pembayaran tidak ditemukan',
                     'payment_id': payment_id
                 }), 404
 

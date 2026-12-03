@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Register - Vulnerable Bank</title>
+    <title>Daftar - Vulnerable Bank</title>
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon-16.svg') }}" sizes="16x16">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
@@ -11,7 +11,7 @@
     <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("vb-theme") || "light");</script>
 </head>
 <body class="auth-page">
-    <a href="#registerForm" class="skip-link">Skip to registration form</a>
+    <a href="#registerForm" class="skip-link">Lewati ke form pendaftaran</a>
 
     <!-- Brand Panel -->
     <div class="auth-brand">
@@ -22,16 +22,16 @@
                 </div>
                 <span class="brand-logo-text">VulnBank</span>
             </div>
-            <h2>Start your financial journey today.</h2>
-            <p>Open a free account in seconds. No paperwork, no hidden fees.</p>
+            <h2>Mulai perjalanan finansial Anda hari ini.</h2>
+            <p>Buka akun gratis dalam hitungan detik. Tanpa dokumen, tanpa biaya tersembunyi.</p>
             <div class="auth-trust-signals">
                 <div class="auth-trust-item">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                    Encrypted (trust me)
+                    Terenkripsi (percaya saja)
                 </div>
                 <div class="auth-trust-item">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                    ISO 20 Something
+                    ISO 20 Entah
                 </div>
             </div>
         </div>
@@ -40,8 +40,8 @@
     <!-- Form Panel -->
     <div class="auth-form-panel">
         <div class="auth-form-container">
-            <h1>Create account</h1>
-            <p class="auth-subtitle">Fill in the details below to get started.</p>
+            <h1>Buat akun</h1>
+            <p class="auth-subtitle">Isi detail di bawah untuk memulai.</p>
 
             <div id="message"></div>
 
@@ -49,22 +49,22 @@
             <!-- Vulnerability: No CSRF protection -->
             <form id="registerForm">
                 <div class="auth-input-group">
-                    <input type="text" name="username" id="username" placeholder="Choose a username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_-]+" title="3–30 characters: letters, numbers, underscores, and hyphens only" aria-label="Username">
+                    <input type="text" name="username" id="username" placeholder="Pilih username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_-]+" title="3–30 karakter: hanya huruf, angka, garis bawah, dan tanda hubung" aria-label="Username">
                     <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                 </div>
                 <div class="auth-input-group">
                     <!-- Vulnerability: No password complexity requirements -->
                     <!-- Vulnerability: Password in plain text -->
-                    <input type="password" name="password" id="password" placeholder="Create a password" required aria-label="Password">
+                    <input type="password" name="password" id="password" placeholder="Buat password" required aria-label="Password">
                     <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                 </div>
-                <button type="submit">Create Account</button>
+                <button type="submit">Buat akun</button>
             </form>
 
             <div class="auth-links">
-                <a href="{{ url_for('login') }}">Already have an account? Sign in</a>
+                <a href="{{ url_for('login') }}">Sudah punya akun? Masuk</a>
                 <br>
-                <a href="{{ url_for('merchant_register_page') }}">Are you a merchant? Register here</a>
+                <a href="{{ url_for('merchant_register_page') }}">Anda merchant? Daftar di sini</a>
             </div>
         </div>
     </div>
@@ -105,7 +105,7 @@
                         document.getElementById('message').className = 'error';
                     }
                 } catch (error) {
-                    document.getElementById('message').innerHTML = 'Registration failed. Please try again.';
+                    document.getElementById('message').innerHTML = 'Pendaftaran gagal. Coba lagi.';
                     document.getElementById('message').className = 'error';
                 }
             });

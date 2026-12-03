@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Careers - VulnBank</title>
+    <title>Karier - VulnBank</title>
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -71,136 +71,136 @@
 <body>
     <div class="careers-page">
         <div class="legal-nav">
-            <a href="{{ url_for('index') }}" class="back-link">&larr; Back to home</a>
-            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+            <a href="{{ url_for('index') }}" class="back-link">&larr; Kembali ke beranda</a>
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Ubah mode gelap">
                 <span class="toggle-icon toggle-icon-sun">☀️</span>
                 <span class="toggle-slider"></span>
                 <span class="toggle-icon toggle-icon-moon">🌙</span>
             </button>
         </div>
-        <h1>Careers</h1>
-        <p class="subtitle">Join our team of dedicated professionals working tirelessly to create the most vulnerable banking application possible.</p>
+        <h1>Karier</h1>
+        <p class="subtitle">Bergabunglah dengan tim profesional kami yang bekerja tanpa lelah membangun aplikasi perbankan paling rentan.</p>
 
         <!-- Search with XSS vulnerability -->
         <div class="search-container">
             <div class="search-box">
-                <input type="text" id="search-input" placeholder="Search open positions..." oninput="handleSearch(this.value)">
-                <button type="button" onclick="handleSearch(document.getElementById('search-input').value, true)">Search</button>
+                <input type="text" id="search-input" placeholder="Cari lowongan..." oninput="handleSearch(this.value)">
+                <button type="button" onclick="handleSearch(document.getElementById('search-input').value, true)">Cari</button>
             </div>
             <div id="search-info" class="search-results-info" style="display:none;"></div>
         </div>
 
-        <h2>Why Work at VulnBank?</h2>
-        <p>We offer a unique opportunity to work on cutting-edge security challenges every single day. Our commitment to insecurity means you'll never face a boring day of "secure coding." We're not just breaking things—we're leaving them broken in creative ways.</p>
+        <h2>Kenapa Bekerja di VulnBank?</h2>
+        <p>Kami menawarkan kesempatan unik untuk menangani tantangan keamanan terkini setiap hari. Komitmen kami pada kerentanan berarti Anda tak akan pernah menghadapi hari yang membosankan dengan "secure coding". Kami bukan sekadar merusak—kami meninggalkannya tetap rusak dengan cara yang kreatif.</p>
 
         <div class="benefits">
             <div class="benefit-card">
-                <h4>Job Security</h4>
-                <p>With zero rate limiting, no input validation, and intentional vulnerabilities, our job security is guaranteed. We'll always need developers to "maintain" our unique security posture.</p>
+                <h4>Keamanan Kerja</h4>
+                <p>Dengan tanpa rate limit, tanpa validasi input, dan kerentanan yang disengaja, keamanan kerja kami terjamin. Kami akan selalu butuh developer untuk "memelihara" postur keamanan unik kami.</p>
             </div>
             <div class="benefit-card">
-                <h4>Learning Opportunities</h4>
-                <p>Every bug report is a learning opportunity! Our users generously find vulnerabilities we didn't even know we had. It's like having a free penetration testing team.</p>
+                <h4>Peluang Belajar</h4>
+                <p>Setiap laporan bug adalah peluang belajar! Pengguna kami dengan murah hati menemukan kerentanan yang bahkan tidak kami sadari. Rasanya seperti punya tim penetration testing gratis.</p>
             </div>
             <div class="benefit-card">
-                <h4>Work-Life Balance</h4>
-                <p>We don't believe in on-call rotations because our incidents are permanent. Once a vulnerability is deployed, it stays deployed. No patches means no page notifications at 3 AM.</p>
+                <h4>Keseimbangan Kerja-Hidup</h4>
+                <p>Kami tidak percaya rotasi on-call karena insiden kami bersifat permanen. Sekali kerentanan ter-deploy, ia tetap ter-deploy. Tanpa patch berarti tidak ada notifikasi panggilan jam 3 pagi.</p>
             </div>
             <div class="benefit-card">
-                <h4>Open Source Culture</h4>
-                <p>Our source code is basically open source anyway. Anyone who can enumerate our directories can read it. We embrace transparency through negligence.</p>
+                <h4>Budaya Open Source</h4>
+                <p>Kode sumber kami pada dasarnya sudah open source. Siapa pun yang bisa melakukan enumerasi direktori bisa membacanya. Kami merangkul transparansi lewat kelalaian.</p>
             </div>
         </div>
 
-        <h2>Open Positions</h2>
+        <h2>Lowongan Terbuka</h2>
 
         <div class="opening job-opening-item">
             <h3>Security Engineer</h3>
-            <span class="department">Engineering</span>
-            <p>We're looking for someone to own our security strategy. The ideal candidate will not ask questions like "why is the admin panel at /sup3r_s3cr3t_admin" or "can we please hash the passwords." This role is mostly ceremonial.</p>
-            <p><strong>Responsibilities:</strong></p>
+            <span class="department">Rekayasa</span>
+            <p>Kami mencari orang untuk memegang strategi keamanan kami. Kandidat ideal tidak akan bertanya "kenapa admin panel ada di /sup3r_s3cr3t_admin" atau "bisa tidak password-nya di-hash". Peran ini sebagian besar hanya seremonial.</p>
+            <p><strong>Tanggung Jawab:</strong></p>
             <ul>
-                <li>Write blog posts about how "security is a journey"</li>
-                <li>Nod thoughtfully during code reviews when someone suggests encrypting data</li>
-                <li>Occasionally update the "last breached" timestamp on our homepage</li>
-                <li>Explain to management why we can't fix the XSS that allows users to steal other users' JWT tokens</li>
+                <li>Menulis blog post tentang bagaimana "keamanan adalah sebuah perjalanan"</li>
+                <li>Mengangguk penuh pemahaman saat code review ketika ada yang menyarankan enkripsi data</li>
+                <li>Sesekali memperbarui timestamp "terakhir dibobol" di beranda kami</li>
+                <li>Menjelaskan ke manajemen kenapa kami tidak bisa memperbaiki XSS yang memungkinkan pengguna mencuri token JWT pengguna lain</li>
             </ul>
-            <p><strong>Requirements:</strong></p>
+            <p><strong>Kualifikasi:</strong></p>
             <ul>
-                <li>Must believe that "security through obscurity" is a valid strategy</li>
-                <li>Ability to say "we'll fix it in v2" with a straight face</li>
-                <li>Comfortable explaining to customers why their passwords appear in breach databases</li>
+                <li>Harus percaya bahwa "security through obscurity" adalah strategi yang sah</li>
+                <li>Mampu mengatakan "nanti diperbaiki di v2" dengan wajah datar</li>
+                <li>Nyaman menjelaskan ke nasabah kenapa password mereka muncul di database kebocoran</li>
             </ul>
         </div>
 
         <div class="opening job-opening-item">
             <h3>Backend Developer</h3>
-            <span class="department">Engineering</span>
-            <p>Join our team of hardworking developers building the future of vulnerable banking. We practice "agile" development in the truest sense—we pivot quickly when someone discovers our credentials table.</p>
-            <p><strong>Responsibilities:</strong></p>
+            <span class="department">Rekayasa</span>
+            <p>Bergabunglah dengan tim developer pekerja keras yang membangun masa depan perbankan rentan. Kami menerapkan development "agile" dalam arti sebenarnya—kami cepat berbelok saat seseorang menemukan tabel credentials kami.</p>
+            <p><strong>Tanggung Jawab:</strong></p>
             <ul>
-                <li>Write SQL queries directly from user input—it's faster, and what could go wrong?</li>
-                <li>Implement new features without testing, because our users will test them for us</li>
-                <li>Avoid using security linters that flag "intentional vulnerabilities"</li>
-                <li>Respond to GitHub issues with "works on my machine"</li>
+                <li>Menulis query SQL langsung dari input pengguna—lebih cepat, dan apa yang bisa salah?</li>
+                <li>Menerapkan fitur baru tanpa testing, karena pengguna kami akan mengujinya untuk kami</li>
+                <li>Menghindari security linter yang menandai "kerentanan yang disengaja"</li>
+                <li>Membalas issue GitHub dengan "works on my machine"</li>
             </ul>
-            <p><strong>Requirements:</strong></p>
+            <p><strong>Kualifikasi:</strong></p>
             <ul>
-                <li>Experience with string concatenation in SQL queries</li>
-                <li>Familiarity with storing secrets in environment variables (and then committing them)</li>
-                <li>Ability to implement authentication without reading any documentation on the subject</li>
-                <li>Must think JWT stands for "Just Trust Us"</li>
+                <li>Pengalaman dengan konkatenasi string di query SQL</li>
+                <li>Terbiasa menyimpan secret di environment variable (lalu meng-commit-nya)</li>
+                <li>Mampu menerapkan autentikasi tanpa membaca dokumentasi apa pun soal itu</li>
+                <li>Harus menganggap JWT adalah singkatan dari "Just Trust Us"</li>
             </ul>
         </div>
 
         <div class="opening job-opening-item">
             <h3>DevOps Engineer</h3>
-            <span class="department">Infrastructure</span>
-            <p>Our infrastructure is as secure as our application, which is to say: not very. We're seeking someone to maintain our delicate balance of "it works" and "it's catastrophically broken."</p>
-            <p><strong>Responsibilities:</strong></p>
+            <span class="department">Infrastruktur</span>
+            <p>Infrastruktur kami sama amannya dengan aplikasi kami, yaitu: tidak terlalu. Kami mencari orang untuk menjaga keseimbangan rapuh antara "berjalan" dan "rusak total".</p>
+            <p><strong>Tanggung Jawab:</strong></p>
             <ul>
-                <li>Deploy code to production without testing it first</li>
-                <li>Ensure our servers remain accessible to everyone, including unauthorized users</li>
-                <li>Set up monitoring that we will ignore</li>
-                <li>Occasionally restart the server when memory usage hits 100% due to an infinite loop we can't find</li>
+                <li>Deploy kode ke production tanpa testing lebih dulu</li>
+                <li>Memastikan server kami tetap bisa diakses semua orang, termasuk pengguna tidak berwenang</li>
+                <li>Menyiapkan monitoring yang akan kami abaikan</li>
+                <li>Sesekali me-restart server saat penggunaan memori mencapai 100% akibat infinite loop yang tidak bisa kami temukan</li>
             </ul>
-            <p><strong>Requirements:</strong></p>
+            <p><strong>Kualifikasi:</strong></p>
             <ul>
-                <li>Experience with servers that have been compromised multiple times</li>
-                <li>Familiarity with the phrase "we'll add authentication later"</li>
-                <li>Comfortable debugging production issues while users are actively exploiting them</li>
+                <li>Pengalaman dengan server yang sudah berkali-kali dikompromikan</li>
+                <li>Terbiasa dengan kalimat "autentikasinya nanti kami tambahkan"</li>
+                <li>Nyaman men-debug masalah production saat pengguna sedang aktif mengeksploitasinya</li>
             </ul>
         </div>
 
         <div class="opening job-opening-item">
-            <h3>Customer Support Specialist</h3>
-            <span class="department">Support</span>
-            <p>You'll be the first line of defense when customers notice their balance has changed unexpectedly. This role requires patience, empathy, and a willingness to say "we're looking into it" indefinitely.</p>
-            <p><strong>Responsibilities:</strong></p>
+            <h3>Spesialis Dukungan Pelanggan</h3>
+            <span class="department">Dukungan</span>
+            <p>Anda akan jadi garis pertahanan pertama saat nasabah menyadari saldonya berubah tanpa diduga. Peran ini butuh kesabaran, empati, dan kemauan mengatakan "sedang kami tindak lanjuti" tanpa batas waktu.</p>
+            <p><strong>Tanggung Jawab:</strong></p>
             <ul>
-                <li>Help users recover accounts after someone guessed their password</li>
-                <li>Explain that unauthorized transactions are "features"</li>
-                <li>Respond to emails asking why our app appears on hacking forums</li>
-                <li>Forward vulnerability reports to /dev/null</li>
+                <li>Membantu pengguna memulihkan akun setelah seseorang menebak password mereka</li>
+                <li>Menjelaskan bahwa transaksi tidak sah adalah "fitur"</li>
+                <li>Membalas email yang menanyakan kenapa aplikasi kami muncul di forum hacking</li>
+                <li>Meneruskan laporan kerentanan ke /dev/null</li>
             </ul>
-            <p><strong>Requirements:</strong></p>
+            <p><strong>Kualifikasi:</strong></p>
             <ul>
-                <li>Ability to say "your security is important to us" without laughing</li>
-                <li>Experience writing emails that don't admit fault</li>
-                <li>Knowledge of copypaste templates for "we take your privacy seriously"</li>
-                <li>Must not have a background in security (it would only be frustrating)</li>
+                <li>Mampu mengatakan "keamanan Anda penting bagi kami" tanpa tertawa</li>
+                <li>Pengalaman menulis email yang tidak mengakui kesalahan</li>
+                <li>Paham template copy-paste untuk "kami serius soal privasi Anda"</li>
+                <li>Tidak boleh punya latar belakang keamanan (itu hanya akan membuat frustrasi)</li>
             </ul>
         </div>
 
-        <h2>How to Apply</h2>
-        <p>Email your resume to <code>careers@vulnbank.example</code>. Please include a cover letter explaining which vulnerability you're most excited to exploit. Bonus points if you submit your application via SQL injection in our contact form—shows initiative!</p>
+        <h2>Cara Melamar</h2>
+        <p>Kirim CV Anda ke <code>careers@vulnbank.example</code>. Sertakan surat lamaran yang menjelaskan kerentanan mana yang paling ingin Anda eksploitasi. Nilai tambah jika Anda mengirim lamaran lewat SQL injection di formulir kontak kami—menunjukkan inisiatif!</p>
 
         <div id="no-results" class="no-results" style="display:none;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <p>No positions found matching your search.</p>
+            <p>Tidak ada lowongan yang cocok dengan pencarian Anda.</p>
         </div>
     </div>
     <script>
@@ -220,7 +220,7 @@
             // XSS vulnerability: Reflect user input directly without sanitization
             if (query && query.trim() !== '') {
                 searchInfo.style.display = 'block';
-                searchInfo.innerHTML = 'Searching for: <strong>' + query + '</strong>'; // XSS vulnerability here
+                searchInfo.innerHTML = 'Mencari: <strong>' + query + '</strong>'; // XSS vulnerability here
 
                 // Update URL parameter to hint at vulnerability
                 if (updateUrl) {

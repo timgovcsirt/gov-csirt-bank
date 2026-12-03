@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Admin Panel - VulnBank</title>
+    <title>Panel Admin - VulnBank</title>
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon-16.svg') }}" sizes="16x16">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
@@ -11,7 +11,7 @@
     <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("vb-theme") || "light");</script>
 </head>
 <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
 
     <div class="admin-layout">
         <!-- Sidebar -->
@@ -34,7 +34,7 @@
                         <rect x="14" y="14" width="7" height="7"></rect>
                         <rect x="3" y="14" width="7" height="7"></rect>
                     </svg>
-                    <span>Overview</span>
+                    <span>Ringkasan</span>
                 </a>
                 <a href="#users" class="sidebar-nav-item" data-section="users">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -43,21 +43,21 @@
                         <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
                         <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                     </svg>
-                    <span>Users</span>
+                    <span>Pengguna</span>
                 </a>
                 <a href="#loans" class="sidebar-nav-item" data-section="loans">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
                         <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
                     </svg>
-                    <span>Loans</span>
+                    <span>Pinjaman</span>
                 </a>
                 <a href="#settings" class="sidebar-nav-item" data-section="settings">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="3"></circle>
                         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0-9 19.4a1.65 1.65 0 0 0-1 1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0 .33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                     </svg>
-                    <span>Settings</span>
+                    <span>Pengaturan</span>
                 </a>
             </nav>
 
@@ -67,9 +67,9 @@
                         <line x1="19" y1="12" x2="5" y2="12"></line>
                         <polyline points="12 19 5 12 12 5"></polyline>
                     </svg>
-                    <span>Back to Dashboard</span>
+                    <span>Kembali ke Dashboard</span>
                 </a>
-                <button class="theme-toggle-sidebar" onclick="toggleTheme()" aria-label="Toggle dark mode">
+                <button class="theme-toggle-sidebar" onclick="toggleTheme()" aria-label="Ubah mode gelap">
                     <span class="toggle-icon toggle-icon-sun">☀️</span>
                     <span class="toggle-icon toggle-icon-moon">🌙</span>
                 </button>
@@ -80,9 +80,9 @@
         <main class="admin-main" id="main-content">
             <!-- Top Bar -->
             <header class="admin-topbar">
-                <h1 class="admin-page-title">Overview</h1>
+                <h1 class="admin-page-title">Ringkasan</h1>
                 <div class="admin-profile-mini">
-                    <span class="admin-name">System Administrator</span>
+                    <span class="admin-name">Administrator Sistem</span>
                     <img src="{{ url_for('static', filename='uploads/admin.png') }}" alt="Admin">
                 </div>
             </header>
@@ -93,8 +93,8 @@
             <!-- Overview Section -->
             <section class="admin-section" id="overview-section">
                 <div class="section-header">
-                    <h2>Transaction Analytics</h2>
-                    <p class="section-subtitle">Live metrics and recent activity</p>
+                    <h2>Analitik Transaksi</h2>
+                    <p class="section-subtitle">Metrik langsung dan aktivitas terbaru</p>
                 </div>
 
                 <div class="metrics-grid">
@@ -105,7 +105,7 @@
                             </svg>
                         </div>
                         <div class="metric-content">
-                            <span class="metric-label">Total Transactions</span>
+                            <span class="metric-label">Total Transaksi</span>
                             <strong class="metric-value" id="graphql-total-transactions">--</strong>
                         </div>
                     </div>
@@ -128,7 +128,7 @@
                             </svg>
                         </div>
                         <div class="metric-content">
-                            <span class="metric-label">Inflow</span>
+                            <span class="metric-label">Arus Masuk</span>
                             <strong class="metric-value" id="graphql-inflow">--</strong>
                         </div>
                     </div>
@@ -140,7 +140,7 @@
                             </svg>
                         </div>
                         <div class="metric-content">
-                            <span class="metric-label">Outflow</span>
+                            <span class="metric-label">Arus Keluar</span>
                             <strong class="metric-value" id="graphql-outflow">--</strong>
                         </div>
                     </div>
@@ -152,7 +152,7 @@
                             </svg>
                         </div>
                         <div class="metric-content">
-                            <span class="metric-label">Net Flow</span>
+                            <span class="metric-label">Arus Bersih</span>
                             <strong class="metric-value" id="graphql-net-flow">--</strong>
                         </div>
                     </div>
@@ -163,7 +163,7 @@
                             </svg>
                         </div>
                         <div class="metric-content">
-                            <span class="metric-label">Largest Transaction</span>
+                            <span class="metric-label">Transaksi Terbesar</span>
                             <strong class="metric-value" id="graphql-largest-transaction">--</strong>
                         </div>
                     </div>
@@ -171,12 +171,12 @@
 
                 <div class="analytics-grid">
                     <div class="analytics-card">
-                        <h3>Type Breakdown</h3>
-                        <div id="graphql-breakdown" class="analytics-list graphql-loading">Loading...</div>
+                        <h3>Rincian Jenis</h3>
+                        <div id="graphql-breakdown" class="analytics-list graphql-loading">Memuat...</div>
                     </div>
                     <div class="analytics-card">
-                        <h3>Recent Activity</h3>
-                        <div id="graphql-recent-transactions" class="analytics-list graphql-loading">Loading...</div>
+                        <h3>Aktivitas Terbaru</h3>
+                        <div id="graphql-recent-transactions" class="analytics-list graphql-loading">Memuat...</div>
                     </div>
                 </div>
             </section>
@@ -184,8 +184,8 @@
             <!-- Users Section -->
             <section class="admin-section" id="users-section">
                 <div class="section-header">
-                    <h2>User Management</h2>
-                    <p class="section-subtitle">View and manage user accounts</p>
+                    <h2>Manajemen Pengguna</h2>
+                    <p class="section-subtitle">Lihat dan kelola akun pengguna</p>
                 </div>
 
                 <div class="content-card">
@@ -195,7 +195,7 @@
                                 <circle cx="11" cy="11" r="8"></circle>
                                 <path d="m21 21-4.35-4.35"></path>
                             </svg>
-                            <input type="text" id="admin-search" placeholder="Search users..." oninput="handleAdminSearch(this.value)">
+                            <input type="text" id="admin-search" placeholder="Cari pengguna..." oninput="handleAdminSearch(this.value)">
                         </div>
                     </div>
                     <div id="admin-search-info" class="search-info" style="display: none;"></div>
@@ -204,11 +204,11 @@
                         <table class="modern-table">
                             <thead>
                                 <tr>
-                                    <th>User</th>
-                                    <th>Account</th>
-                                    <th>Balance</th>
-                                    <th>Role</th>
-                                    <th>Actions</th>
+                                    <th>Pengguna</th>
+                                    <th>Akun</th>
+                                    <th>Saldo</th>
+                                    <th>Peran</th>
+                                    <th>Aksi</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -226,17 +226,17 @@
                                         {% if user[5] %}
                                         <span class="role-badge role-admin">Admin</span>
                                         {% else %}
-                                        <span class="role-badge role-user">User</span>
+                                        <span class="role-badge role-user">Pengguna</span>
                                         {% endif %}
                                     </td>
                                     <td>
                                         <div class="action-buttons">
-                                            <button type="button" class="btn-text btn-view" data-user-id="{{ user[0] }}">View</button>
+                                            <button type="button" class="btn-text btn-view" data-user-id="{{ user[0] }}">Lihat</button>
                                             <form class="suspend-account-form" data-user-id="{{ user[0] }}" data-is-suspended="{{ user[9] if user|length > 9 else False }}">
-                                                <button type="submit" class="btn-text btn-suspend">{{ 'Unsuspend' if (user[9] if user|length > 9 else False) else 'Suspend' }}</button>
+                                                <button type="submit" class="btn-text btn-suspend">{{ 'Batal Tangguhkan' if (user[9] if user|length > 9 else False) else 'Tangguhkan' }}</button>
                                             </form>
                                             <form class="delete-account-form" data-user-id="{{ user[0] }}">
-                                                <button type="submit" class="btn-text btn-delete">Delete</button>
+                                                <button type="submit" class="btn-text btn-delete">Hapus</button>
                                             </form>
                                         </div>
                                     </td>
@@ -251,9 +251,9 @@
                             {% if total_users > 0 %}
                                 {% set start_user = ((page - 1) * per_page) + 1 %}
                                 {% set end_user = [page * per_page, total_users] | min %}
-                                Showing {{ start_user }}-{{ end_user }} of {{ total_users }}
+                                Menampilkan {{ start_user }}-{{ end_user }} dari {{ total_users }}
                             {% else %}
-                                No users found
+                                Pengguna tidak ditemukan
                             {% endif %}
                         </div>
                         <div class="page-controls">
@@ -264,7 +264,7 @@
                                 </svg>
                             </a>
                             {% endif %}
-                            <span class="page-number">Page {{ page }} of {{ total_pages }}</span>
+                            <span class="page-number">Halaman {{ page }} dari {{ total_pages }}</span>
                             {% if page < total_pages %}
                             <a class="page-btn" href="{{ url_for('admin_panel', page=page+1, loan_page=loan_page) }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -280,8 +280,8 @@
             <!-- Loans Section -->
             <section class="admin-section" id="loans-section">
                 <div class="section-header">
-                    <h2>Pending Loans</h2>
-                    <p class="section-subtitle">Review and approve loan applications</p>
+                    <h2>Pinjaman Menunggu</h2>
+                    <p class="section-subtitle">Tinjau dan setujui pengajuan pinjaman</p>
                 </div>
 
                 <div class="content-card">
@@ -289,11 +289,11 @@
                         <table class="modern-table">
                             <thead>
                                 <tr>
-                                    <th>Loan ID</th>
-                                    <th>User ID</th>
-                                    <th>Amount</th>
+                                    <th>ID Pinjaman</th>
+                                    <th>ID Pengguna</th>
+                                    <th>Jumlah</th>
                                     <th>Status</th>
-                                    <th>Actions</th>
+                                    <th>Aksi</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -309,7 +309,7 @@
                                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                                     <polyline points="20 6 9 17 4 12"></polyline>
                                                 </svg>
-                                                Approve
+                                                Setujui
                                             </button>
                                         </form>
                                     </td>
@@ -324,9 +324,9 @@
                             {% if total_pending_loans > 0 %}
                                 {% set loan_start = ((loan_page - 1) * loan_per_page) + 1 %}
                                 {% set loan_end = [loan_page * loan_per_page, total_pending_loans] | min %}
-                                Showing {{ loan_start }}-{{ loan_end }} of {{ total_pending_loans }}
+                                Menampilkan {{ loan_start }}-{{ loan_end }} dari {{ total_pending_loans }}
                             {% else %}
-                                No pending loans
+                                Tidak ada pinjaman menunggu
                             {% endif %}
                         </div>
                         <div class="page-controls">
@@ -337,7 +337,7 @@
                                 </svg>
                             </a>
                             {% endif %}
-                            <span class="page-number">Page {{ loan_page }} of {{ loan_total_pages }}</span>
+                            <span class="page-number">Halaman {{ loan_page }} dari {{ loan_total_pages }}</span>
                             {% if loan_page < loan_total_pages %}
                             <a class="page-btn" href="{{ url_for('admin_panel', page=page, loan_page=loan_page+1) }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -353,26 +353,26 @@
             <!-- Settings Section -->
             <section class="admin-section" id="settings-section">
                 <div class="section-header">
-                    <h2>Create Admin Account</h2>
-                    <p class="section-subtitle">Add new administrator</p>
+                    <h2>Buat Akun Admin</h2>
+                    <p class="section-subtitle">Tambah administrator baru</p>
                 </div>
 
                 <div class="content-card">
                     <form id="createAdminForm" class="settings-form">
                         <div class="form-group">
                             <label for="admin_username">Username</label>
-                            <input type="text" id="admin_username" name="username" placeholder="Enter admin username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_-]+" title="3–30 characters: letters, numbers, underscores, and hyphens only">
+                            <input type="text" id="admin_username" name="username" placeholder="Masukkan username admin" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_-]+" title="3–30 karakter: hanya huruf, angka, garis bawah, dan tanda hubung">
                         </div>
                         <div class="form-group">
-                            <label for="admin_password">Password</label>
-                            <input type="password" id="admin_password" name="password" placeholder="Enter admin password" required>
+                            <label for="admin_password">Kata Sandi</label>
+                            <input type="password" id="admin_password" name="password" placeholder="Masukkan kata sandi admin" required>
                         </div>
                         <button type="submit" class="btn-primary">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                                 <circle cx="12" cy="7" r="4"></circle>
                             </svg>
-                            Create Admin
+                            Buat Admin
                         </button>
                     </form>
                 </div>
@@ -385,12 +385,12 @@
         <div class="user-modal-backdrop" onclick="closeUserModal()"></div>
         <div class="user-modal-content">
             <div class="user-modal-header">
-                <h2>User Profile</h2>
-                <button class="user-modal-close" onclick="closeUserModal()" aria-label="Close modal">&times;</button>
+                <h2>Profil Pengguna</h2>
+                <button class="user-modal-close" onclick="closeUserModal()" aria-label="Tutup modal">&times;</button>
             </div>
             <div id="user-modal-message" class="user-modal-message" style="display: none;"></div>
             <div class="user-modal-body" id="user-modal-body">
-                Loading user details...
+                Memuat detail pengguna...
             </div>
         </div>
     </div>
@@ -466,13 +466,13 @@
                 });
                 const data = await response.json();
                 if (data.status === 'success') {
-                    showMessage('Account deleted successfully!', 'success');
+                    showMessage('Akun berhasil dihapus!', 'success');
                     event.target.closest('tr').remove();
                 } else {
                     showMessage(data.message, 'error');
                 }
             } catch (error) {
-                showMessage('Failed to delete account.', 'error');
+                showMessage('Gagal menghapus akun.', 'error');
             }
         }
 
@@ -492,16 +492,16 @@
                 const data = await response.json();
                 if (data.status === 'success') {
                     const newStatus = !isSuspended;
-                    showMessage(`Account ${newStatus ? 'suspended' : 'unsuspended'} successfully`, 'success');
+                    showMessage(`Akun berhasil ${newStatus ? 'ditangguhkan' : 'diaktifkan kembali'}`, 'success');
                     // Update the button text and data attribute
                     form.setAttribute('data-is-suspended', newStatus.toString());
                     const button = form.querySelector('button');
-                    button.textContent = newStatus ? 'Unsuspend' : 'Suspend';
+                    button.textContent = newStatus ? 'Batal Tangguhkan' : 'Tangguhkan';
                 } else {
                     showMessage(data.message, 'error');
                 }
             } catch (error) {
-                showMessage('Failed to suspend/unsuspend account.', 'error');
+                showMessage('Gagal menangguhkan/mengaktifkan akun.', 'error');
             }
         }
 
@@ -518,13 +518,13 @@
                 });
                 const data = await response.json();
                 if (data.status === 'success') {
-                    showMessage('Loan approved successfully', 'success');
+                    showMessage('Pinjaman berhasil disetujui', 'success');
                     event.target.closest('tr').remove();
                 } else {
                     showMessage(data.message, 'error');
                 }
             } catch (error) {
-                showMessage('Failed to approve loan', 'error');
+                showMessage('Gagal menyetujui pinjaman', 'error');
             }
         }
 
@@ -544,14 +544,14 @@
                 });
                 const data = await response.json();
                 if (data.status === 'success') {
-                    showMessage('Admin account created successfully', 'success');
+                    showMessage('Akun admin berhasil dibuat', 'success');
                     event.target.reset();
                     setTimeout(() => location.reload(), 2000);
                 } else {
                     showMessage(data.message, 'error');
                 }
             } catch (error) {
-                showMessage('Failed to create admin account', 'error');
+                showMessage('Gagal membuat akun admin', 'error');
             }
         }
 
@@ -622,17 +622,17 @@
                 if (!response.ok || payload.errors) {
                     const message = payload.errors && payload.errors.length
                         ? payload.errors[0].message
-                        : 'Unable to load transaction analytics.';
+                        : 'Tidak dapat memuat analitik transaksi.';
                     throw new Error(message);
                 }
 
                 renderGraphqlSummary(payload.data.transactionSummary);
             } catch (error) {
                 document.getElementById('graphql-breakdown').innerHTML = `
-                    <div class="analytics-empty">Failed to load analytics: ${escapeHtml(error.message)}</div>
+                    <div class="analytics-empty">Gagal memuat analitik: ${escapeHtml(error.message)}</div>
                 `;
                 document.getElementById('graphql-recent-transactions').innerHTML = `
-                    <div class="analytics-empty">Try again after creating a few transfers.</div>
+                    <div class="analytics-empty">Coba lagi setelah membuat beberapa transfer.</div>
                 `;
             }
         }
@@ -652,13 +652,13 @@
             const breakdownContainer = document.getElementById('graphql-breakdown');
             breakdownContainer.classList.remove('graphql-loading');
             if (!summary.byType || summary.byType.length === 0) {
-                breakdownContainer.innerHTML = '<div class="analytics-empty">No transactions available yet.</div>';
+                breakdownContainer.innerHTML = '<div class="analytics-empty">Belum ada transaksi.</div>';
             } else {
                 breakdownContainer.innerHTML = summary.byType.map(item => `
                     <div class="analytics-item">
                         <div class="analytics-item-main">
-                            <strong>${escapeHtml(item.transactionType || 'unknown')}</strong>
-                            <span class="analytics-item-sub">${item.count} transactions</span>
+                            <strong>${escapeHtml(item.transactionType || 'tidak diketahui')}</strong>
+                            <span class="analytics-item-sub">${item.count} transaksi</span>
                         </div>
                         <span class="analytics-item-value">${formatCurrency(item.totalAmount)}</span>
                     </div>
@@ -668,7 +668,7 @@
             const recentContainer = document.getElementById('graphql-recent-transactions');
             recentContainer.classList.remove('graphql-loading');
             if (!summary.recentTransactions || summary.recentTransactions.length === 0) {
-                recentContainer.innerHTML = '<div class="analytics-empty">Recent transactions will appear here.</div>';
+                recentContainer.innerHTML = '<div class="analytics-empty">Transaksi terbaru akan muncul di sini.</div>';
             } else {
                 recentContainer.innerHTML = summary.recentTransactions.map(item => `
                     <div class="analytics-item">
@@ -726,7 +726,7 @@
         }
 
         function formatAccountIdentity(username, accountNumber) {
-            const safeAccount = escapeHtml(accountNumber || 'Unknown account');
+            const safeAccount = escapeHtml(accountNumber || 'Akun tidak diketahui');
             if (!username) {
                 return safeAccount;
             }
@@ -741,7 +741,7 @@
             // XSS vulnerability: Reflect user input directly
             if (query && query.trim() !== '') {
                 searchInfo.style.display = 'block';
-                searchInfo.innerHTML = 'Searching for: <strong>' + query + '</strong> (XSS vulnerable)';
+                searchInfo.innerHTML = 'Mencari: <strong>' + query + '</strong> (rentan XSS)';
             } else {
                 searchInfo.style.display = 'none';
             }
@@ -763,7 +763,7 @@
             const modal = document.getElementById('user-modal');
             const modalBody = document.getElementById('user-modal-body');
             modal.style.display = 'flex';
-            modalBody.innerHTML = 'Loading user details...';
+            modalBody.innerHTML = 'Memuat detail pengguna...';
             fetchUserDetails(userId);
         }
 
@@ -784,10 +784,10 @@
                 if (data.status === 'success' && data.user) {
                     renderUserDetails(data.user);
                 } else {
-                    document.getElementById('user-modal-body').innerHTML = 'Failed to load user details.';
+                    document.getElementById('user-modal-body').innerHTML = 'Gagal memuat detail pengguna.';
                 }
             } catch (error) {
-                document.getElementById('user-modal-body').innerHTML = 'Failed to load user details.';
+                document.getElementById('user-modal-body').innerHTML = 'Gagal memuat detail pengguna.';
             }
         }
 
@@ -795,7 +795,7 @@
             const modalBody = document.getElementById('user-modal-body');
             modalBody.innerHTML = `
                 <div class="user-detail-row">
-                    <span class="user-detail-label">User ID:</span>
+                    <span class="user-detail-label">ID Pengguna:</span>
                     <span class="user-detail-value">${escapeHtml(user.id?.toString() || 'N/A')}</span>
                 </div>
                 <div class="user-detail-row">
@@ -803,26 +803,26 @@
                     <span class="user-detail-value">${user.username || 'N/A'}</span>
                 </div>
                 <div class="user-detail-row">
-                    <span class="user-detail-label">Account Number:</span>
+                    <span class="user-detail-label">Nomor Rekening:</span>
                     <span class="user-detail-value mono">${escapeHtml(user.account_number || 'N/A')}</span>
                 </div>
                 <div class="user-detail-row">
-                    <span class="user-detail-label">Balance:</span>
+                    <span class="user-detail-label">Saldo:</span>
                     <span class="user-detail-value mono">$${(user.balance || 0).toLocaleString('en-US', {minimumFractionDigits: 2})}</span>
                 </div>
                 <div class="user-detail-row">
-                    <span class="user-detail-label">Role:</span>
-                    <span class="user-detail-value">${user.is_admin ? '<span class="role-badge role-admin">Admin</span>' : '<span class="role-badge role-user">User</span>'}</span>
+                    <span class="user-detail-label">Peran:</span>
+                    <span class="user-detail-value">${user.is_admin ? '<span class="role-badge role-admin">Admin</span>' : '<span class="role-badge role-user">Pengguna</span>'}</span>
                 </div>
                 <div class="user-detail-row">
                     <span class="user-detail-label">Bio:</span>
                 </div>
                 <div class="user-detail-bio">
-                    ${user.bio ? user.bio : '<em style="color: var(--text-4);">No bio provided</em>'}
+                    ${user.bio ? user.bio : '<em style="color: var(--text-4);">Bio belum diisi</em>'}
                 </div>
                 <div class="user-modal-actions">
                     <form class="modal-delete-form" data-user-id="${user.id}">
-                        <button type="submit" class="btn-text btn-delete">Delete User</button>
+                        <button type="submit" class="btn-text btn-delete">Hapus Pengguna</button>
                     </form>
                 </div>
             `;
