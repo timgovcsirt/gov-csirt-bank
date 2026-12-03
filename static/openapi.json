@@ -1,17 +1,17 @@
 {
   "openapi": "3.0.0",
   "info": {
-    "title": "Vulnerable Bank API",
+    "title": "Gov-CSIRT Bank API",
     "description": "API documentation for the deliberately vulnerable banking application",
     "version": "1.0.0",
     "contact": {
-      "name": "Vulnerable Bank Support",
-      "url": "https://github.com/Commando-X/vuln-bank"
+      "name": "Gov-CSIRT Bank Support",
+      "url": "https://gov-csirt.example"
     }
   },
   "servers": [
     {
-      "url": "https://vulnbank.org",
+      "url": "https://gov-csirt.example",
       "description": "Controlled Production Server"
     }
   ],
@@ -1452,8 +1452,8 @@
     "/api/v1/payments/charge": {
       "post": {
         "tags": ["merchant-payments"],
-        "summary": "Charge a Vulnbank virtual card",
-        "description": "Process a merchant payment using Vulnbank virtual card details.",
+        "summary": "Charge a Gov-CSIRT Bank virtual card",
+        "description": "Process a merchant payment using Gov-CSIRT Bank virtual card details.",
         "security": [
           { "MerchantApiKey": [] },
           { "BearerAuth": [] }

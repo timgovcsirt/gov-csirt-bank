@@ -1,6 +1,8 @@
-# Skenario Praktikum 4 Modul — Vuln Bank
+# Skenario Praktikum 4 Modul — Gov-CSIRT Bank
 
-Target: **VulnBank** (Flask + PostgreSQL) yang berjalan di `http://<host>:8085`.
+**Gov-CSIRT Bank by Vuln Bank**
+
+Target: **Gov-CSIRT Bank by Vuln Bank** (Flask + PostgreSQL) yang berjalan di `http://<host>:8085`.
 Semua langkah di bawah sudah diuji pada instance lab.
 
 > **Peringatan:** aplikasi ini sengaja rentan. Gunakan hanya di VM/lab terisolasi.

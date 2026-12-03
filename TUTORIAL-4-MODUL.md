@@ -1,4 +1,6 @@
-# Tutorial Praktikum VulnBank — 4 Modul
+# Tutorial Praktikum Gov-CSIRT Bank — 4 Modul
+
+**Gov-CSIRT Bank by Vuln Bank**
 
 Panduan ini dipakai peserta. Ikuti langkah berurutan; setiap langkah menjelaskan apa yang
 dilakukan, apa yang terlihat, dan mengapa itu terjadi.
@@ -7,7 +9,7 @@ dilakukan, apa yang terlihat, dan mengapa itu terjadi.
 
 **Modul:** RBAC · IDOR/BOLA · Rate Limiting · File Upload
 
-**Lingkungan:** VulnBank (Flask + PostgreSQL) · Desember 2026
+**Lingkungan:** Gov-CSIRT Bank by Vuln Bank (Flask + PostgreSQL) · Desember 2026
 
 ---
 

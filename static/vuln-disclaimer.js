@@ -39,7 +39,7 @@
                         </button>
                     </div>
                     <div class="vuln-disclaimer-body">
-                        <p>Ini bukan bank sungguhan. VulnBank sengaja dibuat dengan celah keamanan untuk belajar dan latihan.</p>
+                        <p>Ini bukan bank sungguhan. Gov-CSIRT Bank sengaja dibuat dengan celah keamanan untuk belajar dan latihan.</p>
                         <p class="vuln-disclaimer-subtext">Di sini ada XSS, CSRF, SQL injection, dan autentikasi yang rusak—semuanya memang disengaja.</p>
                         <p class="vuln-disclaimer-warning">Jangan pakai password atau data pribadi asli di sini.</p>
                     </div>

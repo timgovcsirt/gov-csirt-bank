@@ -62,7 +62,7 @@ swaggerui_blueprint = get_swaggerui_blueprint(
     SWAGGER_URL,
     API_URL,
     config={
-        'app_name': "Dokumentasi API Vulnerable Bank",
+        'app_name': "Dokumentasi API Gov-CSIRT Bank",
         'validatorUrl': None
     }
 )
@@ -848,7 +848,7 @@ def internal_config():
 
     cfg = {
         'app': {
-            'name': 'Vulnerable Bank',
+            'name': 'Gov-CSIRT Bank',
             'debug': True,
             'swagger_url': SWAGGER_URL,
         },
