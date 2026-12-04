@@ -24,7 +24,10 @@ pembayaran tagihan, GraphQL analytics, AI chat, dan merchant payment API.
 Prasyarat: Docker + Docker Compose.
 
 ```bash
-# 1. salin file compose release (sudah memakai image siap pakai)
+# 0. login ke GitHub Container Registry (sekali, token butuh izin read:packages)
+echo "<TOKEN_GITHUB>" | docker login ghcr.io -u <username-github> --password-stdin
+
+# 1. jalankan (image di-pull otomatis, termasuk PostgreSQL)
 docker compose -f docker-compose.release.yml up -d
 ```
 
