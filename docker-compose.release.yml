@@ -29,8 +29,10 @@ services:
       XSS_PAYLOAD_TTL_MINUTES: 15
       XSS_CLEANUP_INTERVAL_SECONDS: 60
     depends_on:
-      db:
+      web:
         condition: service_healthy
+    healthcheck:
+      disable: true
 
   db:
     image: postgres:13
