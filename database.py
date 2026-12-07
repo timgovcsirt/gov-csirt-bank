@@ -19,7 +19,7 @@ DB_CONFIG = {
 # Create a connection pool
 connection_pool = None
 
-def init_connection_pool(min_connections=2, max_connections=30, max_retries=5, retry_delay=2):
+def init_connection_pool(min_connections=2, max_connections=None, max_retries=5, retry_delay=2):
     """
     Initialize the database connection pool with retry mechanism
     Vulnerability: No connection encryption enforced
@@ -27,6 +27,8 @@ def init_connection_pool(min_connections=2, max_connections=30, max_retries=5, r
     global connection_pool
     if connection_pool is not None:
         return connection_pool
+    if max_connections is None:
+        max_connections = int(os.getenv("DB_MAX_CONNECTIONS", "60"))
 
     retry_count = 0
     
